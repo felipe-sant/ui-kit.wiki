@@ -1,0 +1,38 @@
+# Componentes
+
+Versão 1.0.0 do design system: **8 componentes**, estilizados por um CSS único sobre os tokens. Todas as classes têm o prefixo `pf-`.
+
+| Componente | Para que serve | Página |
+| --- | --- | --- |
+| `Button` | Ação, em três variantes e três tamanhos | [Button](Componente-Button) |
+| `IconButton` | Botão quadrado só de ícone | [IconButton](Componente-IconButton) |
+| `Icon` | Ícone SVG decorativo | [Icon](Componente-Icon) |
+| `Chip` | Etiqueta de tecnologia ou categoria | [Chip](Componente-Chip) |
+| `AvailabilityBadge` | Selo de estado positivo | [AvailabilityBadge](Componente-AvailabilityBadge) |
+| `Spinner` | Ação em curso | [Spinner](Componente-Spinner) |
+| `Skeleton` | Conteúdo carregando | [Skeleton](Componente-Skeleton) |
+| `TextField` | Campo de texto com rótulo, dica e erro | [TextField](Componente-TextField) |
+
+O portfólio tem cerca de 90 componentes. A lista do que ainda não está aqui, e o que é reutilizável de verdade, está em [Componentes que faltam](Componentes-que-faltam).
+
+## Regras gerais
+
+1. **Use estes componentes antes de criar um equivalente.**
+2. **O texto vem de quem consome.** Nenhum componente carrega texto fixo.
+3. **Ícone sozinho exige `label`.**
+4. **Só um botão primário por bloco.** É o único com degradê.
+5. **Estilização por papel de token**, nunca por hex.
+
+## Como a página de cada componente é organizada
+
+Cada página segue o mesmo roteiro, inspirado em como Material 3 e Apple HIG documentam componentes:
+
+1. **Quando usar** e quando **não** usar.
+2. **Variações** (variantes, tamanhos, estados).
+3. **Propriedades** com tipo e valor padrão.
+4. **Acessibilidade.**
+5. **Regras de conteúdo.**
+
+## Origem
+
+Os componentes do design system foram **recriados à mão** a partir do repositório do portfólio. Cada README de componente cita o arquivo de origem. Isso importa: existe uma versão no portfólio e outra no kit, e elas podem divergir. O [Roadmap](Roadmap-do-pacote-npm) trata de como o portfólio passa a consumir o pacote.
