@@ -2,11 +2,11 @@
 
 Como o repositório está organizado e como trabalhar nele.
 
-> **Estado:** o que está descrito aqui vem dos pull requests [#5](https://github.com/felipe-sant/ui-kit/pull/5) (tokens) e [#6](https://github.com/felipe-sant/ui-kit/pull/6) (catálogo). Enquanto eles não forem mesclados, o conteúdo ainda não está na `main`.
+> **Estado:** o que está descrito aqui vem dos pull requests [#5](https://github.com/felipe-sant/ui-kit/pull/5) (tokens) e [#6](https://github.com/felipe-sant/ui-kit/pull/6) (catálogo), já mesclados na `main`.
 
 ## Requisitos
 
-- **Node 22.22.2 ou mais novo** (ou 24.15 em diante). O Node 22 roda arquivos `.ts` direto, sem compilar, e o `jsdom` dos testes exige essa versão.
+- **Node 22.22.2 ou mais novo** (ou 24.15 em diante). O Node 22 roda arquivos `.ts` direto, sem compilar, e o `jsdom` dos testes exige essa versão. O `package.json` declara esse mínimo em `engines`, como mínimo de desenvolvimento.
 - `npm install`.
 
 ## Comandos
@@ -129,3 +129,7 @@ Antes de adicionar qualquer dependência, o projeto exige conferir se está mant
 - Identificadores em inglês.
 - Commits no padrão `Tipo :ícone: [#issue] descrição`, em português e no imperativo.
 - Teste primeiro, e a suíte inteira passando antes de cada commit.
+
+## O que o pacote publica
+
+Só `dist/tokens.css`, a pasta `fonts/` (fontes e licenças) e a licença do projeto. O pacote está marcado como privado, então o npm recusa a publicação. Um teste confere a lista exata do que seria publicado; se um arquivo entrar ou sair, ele falha até a lista ser atualizada de propósito.

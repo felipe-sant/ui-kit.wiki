@@ -6,10 +6,10 @@ Objetivo: publicar `@felipe-sant/ui-kit` no npm, com tokens e componentes reutil
 
 | Peça | Situação |
 | --- | --- |
-| Tokens em arquivo único e geração do CSS | Pronto, em revisão no [PR #5](https://github.com/felipe-sant/ui-kit/pull/5) |
-| Catálogo visual dos tokens | Pronto, em revisão no [PR #6](https://github.com/felipe-sant/ui-kit/pull/6) |
+| Tokens em arquivo único e geração do CSS | Pronto, mesclado no [PR #5](https://github.com/felipe-sant/ui-kit/pull/5) |
+| Catálogo visual dos tokens | Pronto, mesclado no [PR #6](https://github.com/felipe-sant/ui-kit/pull/6) |
 | Componentes (os 8 do design system) | Não portados |
-| Pacote publicável | Não. Ainda sem lista de arquivos, sem build e sem proteção de publicação ([issue #4](https://github.com/felipe-sant/ui-kit/issues/4)) |
+| Pacote publicável | Não. Já tem lista de arquivos e proteção contra publicação acidental ([issue #4](https://github.com/felipe-sant/ui-kit/issues/4)), mas ainda não tem build |
 
 Ver [Desenvolvimento](Desenvolvimento) para como trabalhar no repositório.
 
@@ -55,8 +55,8 @@ Nenhuma foi tomada aqui. Cada uma precisa de resposta antes da etapa seguinte.
 
 ### Entrega
 
-- **Lista de arquivos do pacote, proteção contra publicação acidental e versão do Node.** Descritos na [issue #4](https://github.com/felipe-sant/ui-kit/issues/4).
-- **Fontes no pacote.** O pacote inclui os `woff2` ou o consumidor hospeda?
+- **Lista de arquivos, proteção contra publicação e Node mínimo (resolvido, [issue #4](https://github.com/felipe-sant/ui-kit/issues/4)).** O pacote publica só os estilos dos tokens, as fontes com suas licenças e a licença do projeto. Está marcado como privado, com licença MIT e Node mínimo `^22.22.2 || >=24.15.0` (mínimo de desenvolvimento). Um teste confere a lista exata. Ao publicar de verdade, remover `private` e rever a lista.
+- **Fontes no pacote (resolvido).** O pacote inclui os `woff2` e as licenças.
 - **Ferramenta de build.** Vite em modo biblioteca, tsup, Rollup? O Vite chegou a ser instalado para o Storybook e foi removido.
 - **Formato.** Só ESM, ou ESM e CommonJS?
 - **Tipos.** Gerar os arquivos `.d.ts` a partir do código.
@@ -73,9 +73,9 @@ Nenhuma foi tomada aqui. Cada uma precisa de resposta antes da etapa seguinte.
 Só como ponto de partida para conversar:
 
 1. ~~Estudo e documentação (esta wiki).~~
-2. ~~Tokens: fonte de verdade e geração do CSS.~~ (em revisão)
-3. ~~Catálogo visual dos tokens.~~ (em revisão)
-4. **Preparar o pacote** (issue #4): lista de arquivos, `private`, Node mínimo.
+2. ~~Tokens: fonte de verdade e geração do CSS.~~ (mesclado)
+3. ~~Catálogo visual dos tokens.~~ (mesclado)
+4. ~~Preparar o pacote (issue #4): lista de arquivos, `private`, Node mínimo.~~ (pronto)
 5. **Portar os 8 componentes**, com testes primeiro e acessibilidade verificada. Decidir React, CSS e prefixo.
 6. **Empacotar:** build, tipos, formato. Publicar uma versão `0.x`.
 7. **Migrar o portfólio** para o pacote e remover a cópia local.
