@@ -2,7 +2,7 @@
 
 Como o repositório está organizado e como trabalhar nele.
 
-> **Estado:** o que está descrito aqui vem dos pull requests [#5](https://github.com/felipe-sant/ui-kit/pull/5) (tokens) e [#6](https://github.com/felipe-sant/ui-kit/pull/6) (catálogo), já mesclados na `main`.
+> **Estado:** o que está descrito aqui vem dos pull requests [#5](https://github.com/felipe-sant/ui-kit/pull/5) (tokens) e [#6](https://github.com/felipe-sant/ui-kit/pull/6) (catálogo), já mesclados na `main`, e da [issue #8](https://github.com/felipe-sant/ui-kit/issues/8) (base para componentes React).
 
 ## Requisitos
 
@@ -15,10 +15,11 @@ Como o repositório está organizado e como trabalhar nele.
 | --- | --- |
 | `npm test` | Roda todos os testes automáticos |
 | `npm run typecheck` | Confere os tipos com o TypeScript |
-| `npm run build:tokens` | Gera `dist/tokens.css` a partir de `tokens/tokens.json` |
+| `npm run build` | Gera a biblioteca, os tipos e os dois arquivos de estilo em `dist/` |
+| `npm run build:tokens` | Gera só `dist/tokens.css` a partir de `tokens/tokens.json` |
 | `npm run catalog` | Gera a página de catálogo em `dist/catalog/` |
 
-A pasta `dist/` é gerada e fica fora do git.
+A pasta `dist/` é gerada e fica fora do git. O `build` não apaga o que outros comandos já geraram ali (tokens e catálogo).
 
 ## Estrutura
 
@@ -27,7 +28,10 @@ A pasta `dist/` é gerada e fica fora do git.
 | `tokens/` | `tokens.json`, a **fonte de verdade** do design |
 | `src/tokens/` | Gerador do CSS dos tokens e os tipos dele |
 | `src/catalog/` | Gerador da página de catálogo, o script de tema e o CSS da página |
-| `scripts/` | Os comandos (`build:tokens` e `catalog`) |
+| `src/build/` | Configuração do build da biblioteca e geração dos tipos |
+| `src/styles/` | O `components.css` e a checagem do prefixo `uk-` |
+| `src/testing/` | Componente de exemplo, usado só nos testes |
+| `scripts/` | Os comandos (`build`, `build:tokens` e `catalog`) |
 | `fonts/` | Os arquivos `woff2` das fontes e as licenças OFL |
 
 Cada pasta de código tem uma subpasta `test/` com os testes, com o nome do arquivo testado e o sufixo `.test`.
@@ -87,9 +91,9 @@ A página é gerada dos mesmos tokens do pacote, então ela sempre mostra o que 
 
 O Storybook foi testado e descartado. Para mostrar uma página de tokens ele trazia muitas dependências novas no `node_modules`, e travou no modo de desenvolvimento com o Vite 8. Quando os componentes React existirem, vale reavaliar.
 
-## TypeScript sem compilar
+## TypeScript sem compilar (só fora dos componentes)
 
-O código roda direto no Node, que apaga os tipos ao carregar. Por isso:
+O código que não é componente roda direto no Node, que apaga os tipos ao carregar. Por isso:
 
 - Os imports terminam em `.ts`.
 - O `tsconfig` usa `erasableSyntaxOnly`, que só aceita TypeScript que o Node consegue rodar. Isso proíbe `enum`, `namespace` e propriedades no construtor.
@@ -97,12 +101,36 @@ O código roda direto no Node, que apaga os tipos ao carregar. Por isso:
 
 Os imports internos usam o apelido nativo do Node: `#src/...` e `#tokens/...`. O `@/` só funciona com um empacotador.
 
+Essa regra **deixa de valer para componentes**: arquivos `.tsx` precisam ser transformados, então são testados e empacotados pelo Vite, não pelo Node.
+
+## Build da biblioteca
+
+`npm run build` usa o Vite em modo biblioteca e entrega, em `dist/`:
+
+- `index.js`, só em formato **ESM** (sem CommonJS);
+- `index.d.ts`, os **tipos**, gerados pelo `tsc`. Como o código usa imports com `.ts`, o build reescreve essas extensões nos tipos gerados para o consumidor conseguir ler;
+- `tokens.css` e `components.css`, dois arquivos de estilo que o consumidor importa à parte. Não há CSS Modules nem estilo embutido no código.
+
+React e React DOM **nunca entram** no que é gerado. Eles são `peerDependencies` (React 19), ou seja, quem instala o pacote precisa ter o próprio React.
+
+Todas as classes dos componentes começam com **`uk-`**, e um teste acusa qual classe está sem o prefixo. Por enquanto o `components.css` traz só o `box-sizing` das classes `uk-`.
+
+A entrada pública (`index.js`) está **vazia até o primeiro componente ser portado**: é um módulo válido sem nenhuma exportação. O componente de exemplo vive só nos testes e não é publicado.
+
 ## Testes
 
-- Rodam com o executor nativo do Node (`node:test`).
+Há dois executores, e `npm test` roda os dois:
+
+- **Executor nativo do Node** (`node:test`) para os testes de gerador, de script e de build.
+- **Vitest com jsdom** para os testes de componente (`.tsx`), com o **Testing Library** para usar o componente como o usuário usa.
+
 - Nomes de grupo e de caso em português, descrevendo o comportamento.
 - A **página do catálogo** é testada de duas formas: o script de tema roda de verdade dentro do `jsdom`, e o **axe** verifica a acessibilidade. O teste de acessibilidade falha para botão sem nome e imagem sem texto alternativo (provado).
 - O texto malicioso é testado em todos os campos de todas as seções.
+
+### Acessibilidade nos componentes: jsdom e seu limite
+
+Os componentes são testados com o **axe em jsdom**, e não em um navegador de verdade. O jsdom é rápido e não precisa de nada além do Node, mas **não faz layout**. Por isso o axe nele **não confere contraste de cor nem tamanho de alvo de toque**. Essas duas conferências continuam dependendo de revisão visual (QA e design) ou, no futuro, de um navegador real.
 
 ### Provar que um teste presta
 
@@ -110,17 +138,21 @@ Teste que nunca falhou pode não estar testando nada. A técnica usada aqui é a
 
 ## Dependências
 
-Todas são de desenvolvimento, e nenhuma vai para quem instala o pacote.
+O que vai para quem instala o pacote é só a exigência de React 19 (`peerDependencies`). Todo o resto é de desenvolvimento.
 
 | Pacote | Para quê |
 | --- | --- |
-| `typescript` | Checar tipos |
+| `typescript` | Checar tipos e gerar os tipos da biblioteca |
+| `vite` | Build da biblioteca |
+| `vitest` | Testes de componente |
+| `react`, `react-dom`, `@types/react`, `@types/react-dom` | React 19 para desenvolver e testar (o consumidor traz o dele) |
+| `@testing-library/react`, `@testing-library/dom` | Testar componentes pelo que o usuário vê |
 | `@types/node`, `@types/jsdom` | Tipos |
 | `jsdom` | Um DOM de teste, para rodar o script da página |
 | `axe-core` | Verificação automática de acessibilidade (licença MPL-2.0, sem problema porque não é distribuído) |
 | `@felipe-sant/claude-kit` | Agentes, regras e skills do projeto |
 
-Antes de adicionar qualquer dependência, o projeto exige conferir se está mantida, se não tem aviso de segurança, se é compatível e se vale o peso. O `jsdom` é o mais pesado; hoje o `node_modules` tem cerca de 61 MB.
+Antes de adicionar qualquer dependência, o projeto exige conferir se está mantida, se não tem aviso de segurança, se é compatível e se vale o peso. O `jsdom` é o mais pesado; com a base de componentes, o `node_modules` passou de cerca de 61 MB para cerca de 149 MB.
 
 ## Convenções do repositório
 
@@ -132,4 +164,6 @@ Antes de adicionar qualquer dependência, o projeto exige conferir se está mant
 
 ## O que o pacote publica
 
-Só `dist/tokens.css`, a pasta `fonts/` (fontes e licenças) e a licença do projeto. O pacote está marcado como privado, então o npm recusa a publicação. Um teste confere a lista exata do que seria publicado; se um arquivo entrar ou sair, ele falha até a lista ser atualizada de propósito.
+`dist/index.js`, `dist/index.d.ts`, `dist/components.css`, `dist/tokens.css`, a pasta `fonts/` (fontes e licenças) e a licença do projeto. O catálogo (`dist/catalog/`) **não** vai no pacote. O `package.json` aponta `main`, `types` e `exports` para a biblioteca gerada, e expõe `tokens.css` e `components.css` como caminhos públicos.
+
+O pacote está marcado como privado, então o npm recusa a publicação. Um teste roda o build e confere a lista exata do que seria publicado; se um arquivo entrar ou sair, ele falha até a lista ser atualizada de propósito.

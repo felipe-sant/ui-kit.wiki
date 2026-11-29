@@ -9,7 +9,8 @@ Objetivo: publicar `@felipe-sant/ui-kit` no npm, com tokens e componentes reutil
 | Tokens em arquivo único e geração do CSS | Pronto, mesclado no [PR #5](https://github.com/felipe-sant/ui-kit/pull/5) |
 | Catálogo visual dos tokens | Pronto, mesclado no [PR #6](https://github.com/felipe-sant/ui-kit/pull/6) |
 | Componentes (os 8 do design system) | Não portados |
-| Pacote publicável | Não. Já tem lista de arquivos e proteção contra publicação acidental ([issue #4](https://github.com/felipe-sant/ui-kit/issues/4)), mas ainda não tem build |
+| Base para componentes React | Pronta ([issue #8](https://github.com/felipe-sant/ui-kit/issues/8)): React 19 como dependência de pares, build, dois arquivos de estilo, prefixo `uk-` e testes de componente com acessibilidade |
+| Pacote publicável | Quase. Tem lista de arquivos, proteção contra publicação acidental ([issue #4](https://github.com/felipe-sant/ui-kit/issues/4)) e build; falta ter componentes e remover o `private` |
 
 Ver [Desenvolvimento](Desenvolvimento) para como trabalhar no repositório.
 
@@ -21,15 +22,22 @@ Ver [Desenvolvimento](Desenvolvimento) para como trabalhar no repositório.
 | Como o JSON vira CSS | Script próprio pequeno, sem dependência nova | #5 |
 | Unidade dos tamanhos de texto | `rem` | #5 |
 | Mecanismo de tema | `data-theme` e `prefers-color-scheme`. O atributo manda; sem ele vale a preferência do sistema | #5 |
-| Linguagem | TypeScript, rodando direto no Node 22, sem etapa de compilação | #5 |
-| Testes | Executor nativo do Node, em pastas `test/` | #5 |
+| Linguagem | TypeScript, rodando direto no Node 22, sem etapa de compilação, exceto nos componentes (`.tsx`), que passam pelo Vite | #5, #8 |
+| Testes | Executor nativo do Node, em pastas `test/`; testes de componente com Vitest e jsdom | #5, #8 |
 | Documentação interativa | Página estática gerada dos tokens. O Storybook foi descartado | #6 |
 | Acessibilidade nos testes de página | axe-core com jsdom, aceito apesar da dependência nova | #6 |
 | Fontes no repositório | Os `woff2` e as licenças ficam em `fonts/` | #6 |
+| React como dependência | `react` e `react-dom` em `peerDependencies`, faixa `^19`, e nunca dentro do que o pacote entrega | #8 |
+| Como o CSS chega ao consumidor | Dois arquivos importados à parte, `tokens.css` e `components.css`. Sem CSS Modules nem estilo embutido | #8 |
+| Prefixo das classes | `uk-` | #8 |
+| Ferramenta de build, formato e tipos | Vite em modo biblioteca, só ESM, tipos gerados pelo `tsc` com reescrita das extensões `.ts` | #8 |
+| Acessibilidade em componentes | axe com jsdom e Testing Library. Não confere contraste nem tamanho de alvo, porque o jsdom não faz layout | #8 |
+| Entrada do pacote | `main`, `types` e `exports` apontam para a biblioteca gerada. A entrada pública fica vazia até o primeiro componente | #8 |
+| Peso das dependências | `node_modules` de cerca de 61 MB para cerca de 149 MB | #8 |
 
 ## Decisões abertas
 
-Nenhuma foi tomada aqui. Cada uma precisa de resposta antes da etapa seguinte.
+As marcadas como resolvidas foram fechadas pela issue #4 ou pela #8. As demais ainda precisam de resposta antes da etapa seguinte.
 
 ### Tokens
 
@@ -45,21 +53,19 @@ Nenhuma foi tomada aqui. Cada uma precisa de resposta antes da etapa seguinte.
 
 ### Componentes
 
-- **React como dependência.** `react` e `react-dom` como `peerDependencies`, com qual faixa de versões? O portfólio usa React 19. Hoje o repositório não tem React.
-- **Como o CSS chega ao consumidor.** Um arquivo CSS importado à parte, CSS Modules (como no portfólio) ou estilos embutidos?
-- **Prefixo das classes.** `pf-` serve para um pacote genérico?
+- **React como dependência (resolvido, #8).** `peerDependencies` com `^19`.
+- **Como o CSS chega ao consumidor (resolvido, #8).** Um arquivo CSS importado à parte para os tokens e outro para os componentes.
+- **Prefixo das classes (resolvido, #8).** `uk-`.
 - **Nome do namespace e das exportações.** O design system usa `Portfolio`.
 - **`AvailabilityBadge`.** Vira um `Badge` com tons?
 - **Quais componentes entram na primeira versão.** Ver [Componentes que faltam](Componentes-que-faltam).
-- **A regra de acessibilidade nos componentes.** O axe com jsdom dá conta de componentes React, ou precisa de um navegador de verdade?
+- **A regra de acessibilidade nos componentes (resolvido, #8).** O axe com jsdom cobre a estrutura e os nomes acessíveis, mas não contraste nem tamanho de alvo. Isso fica com a revisão visual até haver navegador real.
 
 ### Entrega
 
 - **Lista de arquivos, proteção contra publicação e Node mínimo (resolvido, [issue #4](https://github.com/felipe-sant/ui-kit/issues/4)).** O pacote publica só os estilos dos tokens, as fontes com suas licenças e a licença do projeto. Está marcado como privado, com licença MIT e Node mínimo `^22.22.2 || >=24.15.0` (mínimo de desenvolvimento). Um teste confere a lista exata. Ao publicar de verdade, remover `private` e rever a lista.
 - **Fontes no pacote (resolvido).** O pacote inclui os `woff2` e as licenças.
-- **Ferramenta de build.** Vite em modo biblioteca, tsup, Rollup? O Vite chegou a ser instalado para o Storybook e foi removido.
-- **Formato.** Só ESM, ou ESM e CommonJS?
-- **Tipos.** Gerar os arquivos `.d.ts` a partir do código.
+- **Ferramenta de build, formato e tipos (resolvido, #8).** Vite em modo biblioteca, só ESM, e `.d.ts` gerados pelo `tsc`.
 - **Publicação.** O escopo `@felipe-sant` precisa existir no npm. Processo de versão (changesets, como o portfólio?).
 - **Licença.** Confirmar a compatibilidade com as fontes (OFL).
 
@@ -76,10 +82,11 @@ Só como ponto de partida para conversar:
 2. ~~Tokens: fonte de verdade e geração do CSS.~~ (mesclado)
 3. ~~Catálogo visual dos tokens.~~ (mesclado)
 4. ~~Preparar o pacote (issue #4): lista de arquivos, `private`, Node mínimo.~~ (pronto)
-5. **Portar os 8 componentes**, com testes primeiro e acessibilidade verificada. Decidir React, CSS e prefixo.
-6. **Empacotar:** build, tipos, formato. Publicar uma versão `0.x`.
-7. **Migrar o portfólio** para o pacote e remover a cópia local.
-8. **Componentes novos**, só quando houver o primeiro uso real.
+5. ~~Preparar o kit para componentes React (issue #8): React 19, build, estilos, prefixo `uk-` e testes.~~ (pronto)
+6. **Portar os 8 componentes**, com testes primeiro e acessibilidade verificada.
+7. **Publicar** uma versão `0.x`: remover `private` e rever a lista de arquivos.
+8. **Migrar o portfólio** para o pacote e remover a cópia local.
+9. **Componentes novos**, só quando houver o primeiro uso real.
 
 ## Pedidos ao claude-kit
 
