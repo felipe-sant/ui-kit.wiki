@@ -14,6 +14,8 @@ Licenças: as três famílias são OFL (Open Font License), cujos textos acompan
 
 ## Escala
 
+No arquivo de tokens do repositório os tamanhos estão em `rem` (por exemplo, `display` vale `3.5rem`). A tabela abaixo mostra o equivalente em pixels, com base de 16px.
+
 Base de 16px, razão em torno de 1,25. Os três maiores são fluidos por `clamp()`.
 
 | Estilo | Família | Tamanho | Linha | Peso | Espaçamento de letras | Uso |

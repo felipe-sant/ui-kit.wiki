@@ -11,7 +11,14 @@ Dois temas, **claro** e **escuro**, ambos definidos nos tokens de cor.
 
 Alguns tokens são específicos de tema além da cor: `brand-hover-brightness` (0.94 no claro, 0.82 no escuro) e as cores do skeleton.
 
-**Ponto em aberto:** o portfólio hoje troca o tema por `prefers-color-scheme` e o kit usa `data-theme`. Como o pacote vai decidir isso (e quem controla a troca) está no [Roadmap](Roadmap-do-pacote-npm).
+### Como o CSS gerado aplica o tema
+
+- O tema claro fica em `:root`.
+- `data-theme="dark"` na raiz ativa o escuro.
+- Sem o atributo, o escuro vale quando o sistema prefere escuro.
+- `data-theme="light"` vence a preferência do sistema.
+
+Quem controla a troca (um `ThemeToggle` no kit, ou o consumidor) ainda é uma decisão aberta, descrita no [Roadmap](Roadmap-do-pacote-npm). Ver também [Desenvolvimento](Desenvolvimento).
 
 ## Ícones
 

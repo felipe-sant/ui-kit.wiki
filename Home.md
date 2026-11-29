@@ -16,6 +16,7 @@ Esta wiki tem dois propósitos:
 | Usar um componente | [Componentes](Componentes) |
 | Saber o que ainda falta | [Componentes que faltam](Componentes-que-faltam) |
 | Entender por que as coisas são assim | [Aprendendo com Material 3 e Apple HIG](Aprendendo-com-Material-3-e-Apple-HIG) |
+| Trabalhar no repositório | [Desenvolvimento](Desenvolvimento) |
 | Saber o que vem a seguir | [Roadmap do pacote npm](Roadmap-do-pacote-npm) |
 
 ## Fundamentos
@@ -36,6 +37,7 @@ Esta wiki tem dois propósitos:
 - **Forma:** um único raio (0.3rem). Linha, não sombra.
 - **Temas:** claro e escuro, definidos por papéis, não por hex.
 - **Acessibilidade:** WCAG 2.2 AA, foco visível, alvo mínimo de 44px.
+- **Código:** os tokens já são gerados em CSS e há um catálogo visual (pull requests em revisão). Ver [Desenvolvimento](Desenvolvimento).
 - **Componentes (v1.0.0):** Button, IconButton, Icon, Chip, AvailabilityBadge, Spinner, Skeleton, TextField.
 
 ## Origem e limites
