@@ -9,8 +9,8 @@ Objetivo: publicar `@felipe-sant/ui-kit` no npm, com tokens e componentes reutil
 | Tokens em arquivo único e geração do CSS | Pronto, mesclado no [PR #5](https://github.com/felipe-sant/ui-kit/pull/5) |
 | Catálogo visual dos tokens | Pronto, mesclado no [PR #6](https://github.com/felipe-sant/ui-kit/pull/6) |
 | Componentes (os 8 do design system) | Não portados |
-| Base para componentes React | Pronta ([issue #8](https://github.com/felipe-sant/ui-kit/issues/8)): React 19 como dependência de pares, build, dois arquivos de estilo, prefixo `uk-` e testes de componente com acessibilidade |
-| Pacote publicável | Quase. Tem lista de arquivos, proteção contra publicação acidental ([issue #4](https://github.com/felipe-sant/ui-kit/issues/4)) e build; falta ter componentes e remover o `private` |
+| Base para componentes React | Em revisão ([issue #8](https://github.com/felipe-sant/ui-kit/issues/8)), vira pronta quando o pull request for mesclado: React 19 como dependência de pares, build, dois arquivos de estilo, prefixo `uk-` e testes de componente com acessibilidade |
+| Pacote publicável | Quase. Tem lista de arquivos, proteção contra publicação acidental ([issue #4](https://github.com/felipe-sant/ui-kit/issues/4)) e build; falta, entre outras coisas, ter componentes e remover o `private`. Ver as decisões ainda abertas em Entrega: escopo `@felipe-sant` no npm, processo de versão e confirmação da licença |
 
 Ver [Desenvolvimento](Desenvolvimento) para como trabalhar no repositório.
 
@@ -82,7 +82,7 @@ Só como ponto de partida para conversar:
 2. ~~Tokens: fonte de verdade e geração do CSS.~~ (mesclado)
 3. ~~Catálogo visual dos tokens.~~ (mesclado)
 4. ~~Preparar o pacote (issue #4): lista de arquivos, `private`, Node mínimo.~~ (pronto)
-5. ~~Preparar o kit para componentes React (issue #8): React 19, build, estilos, prefixo `uk-` e testes.~~ (pronto)
+5. **Preparar o kit para componentes React (issue #8):** React 19, build, estilos, prefixo `uk-` e testes. (em revisão)
 6. **Portar os 8 componentes**, com testes primeiro e acessibilidade verificada.
 7. **Publicar** uma versão `0.x`: remover `private` e rever a lista de arquivos.
 8. **Migrar o portfólio** para o pacote e remover a cópia local.

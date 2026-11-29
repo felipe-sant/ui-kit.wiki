@@ -2,7 +2,7 @@
 
 Como o repositório está organizado e como trabalhar nele.
 
-> **Estado:** o que está descrito aqui vem dos pull requests [#5](https://github.com/felipe-sant/ui-kit/pull/5) (tokens) e [#6](https://github.com/felipe-sant/ui-kit/pull/6) (catálogo), já mesclados na `main`, e da [issue #8](https://github.com/felipe-sant/ui-kit/issues/8) (base para componentes React).
+> **Estado:** o que está descrito aqui vem dos pull requests [#5](https://github.com/felipe-sant/ui-kit/pull/5) (tokens) e [#6](https://github.com/felipe-sant/ui-kit/pull/6) (catálogo), já mesclados na `main`, e da [issue #8](https://github.com/felipe-sant/ui-kit/issues/8) (base para componentes React), que está **em revisão**: o que vem dela só vale de fato depois que o pull request for mesclado.
 
 ## Requisitos
 
@@ -30,7 +30,7 @@ A pasta `dist/` é gerada e fica fora do git. O `build` não apaga o que outros 
 | `src/catalog/` | Gerador da página de catálogo, o script de tema e o CSS da página |
 | `src/build/` | Configuração do build da biblioteca e geração dos tipos |
 | `src/styles/` | O `components.css` e a checagem do prefixo `uk-` |
-| `src/testing/` | Componente de exemplo, usado só nos testes |
+| `src/testing/` | Apoio aos testes de componente: o componente de exemplo, o `runAxe` (verificação de acessibilidade) e a configuração do Vitest. Nada disso é publicado |
 | `scripts/` | Os comandos (`build`, `build:tokens` e `catalog`) |
 | `fonts/` | Os arquivos `woff2` das fontes e as licenças OFL |
 
@@ -113,7 +113,7 @@ Essa regra **deixa de valer para componentes**: arquivos `.tsx` precisam ser tra
 
 React e React DOM **nunca entram** no que é gerado. Eles são `peerDependencies` (React 19), ou seja, quem instala o pacote precisa ter o próprio React.
 
-Todas as classes dos componentes começam com **`uk-`**, e um teste acusa qual classe está sem o prefixo. Por enquanto o `components.css` traz só o `box-sizing` das classes `uk-`.
+Todas as classes dos componentes começam com **`uk-`**, e um teste acusa, nos arquivos CSS, qual classe está sem o prefixo. Por enquanto o `components.css` traz só o `box-sizing` das classes `uk-`.
 
 A entrada pública (`index.js`) está **vazia até o primeiro componente ser portado**: é um módulo válido sem nenhuma exportação. O componente de exemplo vive só nos testes e não é publicado.
 
