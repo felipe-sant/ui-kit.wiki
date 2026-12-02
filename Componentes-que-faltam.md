@@ -52,7 +52,7 @@ A lista abaixo é uma **proposta de triagem** feita só pelo nome e pela documen
 
 | Componente | O que é |
 | --- | --- |
-| `VisuallyHidden` | Texto só para leitor de tela (no kit existe a classe `pf-visually-hidden`) |
+| `VisuallyHidden` | Texto só para leitor de tela (no kit existe a classe `uk-visually-hidden`) |
 | `Reveal` | Entrada ao rolar |
 | `FallbackImage` | Imagem com reserva |
 | `Section` | Seção com título e contêiner |

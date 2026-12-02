@@ -73,9 +73,9 @@ A cadeia é: palette → papel de cor → cor do botão. **O tema escuro só tro
 
 **Apple:** botão customizado deve ter sempre **estado pressionado**, "senão pode parecer sem resposta". Evite movimento em interações frequentes.
 
-**Neste kit:** cada componente tem a própria regra. O botão primário escurece o degradê (`brightness` 0.94/0.82), o secundário troca fundo e borda, o desabilitado fica com `opacity: 0.5`, o clique faz `scale(0.97)`.
+**Neste kit:** cada componente tem a própria regra. O botão primário troca para um degradê vertical próprio no hover (`brand-hover-start` e `brand-hover-end`), o secundário troca fundo e borda, o desabilitado fica com `opacity: 0.5`, o clique faz `scale(0.97)`.
 
-**Lição:** é a diferença mais ensinável entre os sistemas. O Material resolve todos os estados com **quatro números globais** e funciona sobre qualquer fundo, porque usa a cor do conteúdo. O kit decide componente a componente, o que dá mais controle visual e mais coisa para manter coerente. O botão primário com degradê é um caso onde uma camada de estado não funcionaria bem, e por isso a regra do `brightness` faz sentido.
+**Lição:** é a diferença mais ensinável entre os sistemas. O Material resolve todos os estados com **quatro números globais** e funciona sobre qualquer fundo, porque usa a cor do conteúdo. O kit decide componente a componente, o que dá mais controle visual e mais coisa para manter coerente. O botão primário com degradê é um caso onde uma camada de estado não funcionaria bem, e por isso o kit usa um degradê próprio no hover, com tokens específicos.
 
 ## 5. Elevação: linha ou sombra
 
@@ -126,7 +126,7 @@ A cadeia é: palette → papel de cor → cor do botão. **O tema escuro só tro
 
 **Apple (SF Symbols):** nove pesos e três escalas, para o ícone **casar com o peso do texto ao lado**. Variantes outline e fill (fill para seleção).
 
-**Neste kit:** traço fixo (2 a 2,4) e tamanho de 12 a 20px, `currentColor`.
+**Neste kit:** traço fixo (2) e tamanho de 12 a 20px, `currentColor`.
 
 **Lição:** o ícone herda a **cor** do texto, mas o traço não acompanha o **peso** do texto. Com texto em 500 ou 600, o traço de 2 pode parecer leve. Não é problema hoje, mas é a ideia por trás dos pesos do SF Symbols.
 

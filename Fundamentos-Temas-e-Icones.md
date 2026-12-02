@@ -9,7 +9,7 @@ Dois temas, **claro** e **escuro**, ambos definidos nos tokens de cor.
 - Os valores de marca (âmbar) são iguais nos dois temas.
 - O escuro é quente, não cinza-azulado: `bg-page` é `#191919`.
 
-Alguns tokens são específicos de tema além da cor: `brand-hover-brightness` (0.94 no claro, 0.82 no escuro) e as cores do skeleton.
+Alguns tokens são específicos de tema além da cor: `brand-hover-start` e `brand-hover-end` (o degradê do hover do botão principal) e `skeleton-base` e `skeleton-sheen` (as cores do `Skeleton`).
 
 ### Como o CSS gerado aplica o tema
 
@@ -30,7 +30,7 @@ SVG inline, traçado no vocabulário do **Lucide**.
 | `fill` | `none` |
 | `stroke` | `currentColor` |
 | Extremidades | Arredondadas |
-| Traço | 2 a 2,4 |
+| Traço | 2 |
 | Tamanho | 12 a 20px |
 
 - O ícone **herda a cor do texto** (`currentColor`).
