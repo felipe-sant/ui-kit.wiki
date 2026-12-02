@@ -26,7 +26,7 @@ A escala não tem `space-7`, `space-9` nem `space-11`. Os tokens não dizem se i
 
 Existe **um único raio**: `radius` = 0.3rem. Ele vale para botões, campos, cards, imagens, chips e modais.
 
-- Círculo só em indicador de status (o ponto do `AvailabilityBadge`).
+- Círculo só em indicador de status (o ponto do `Badge`).
 - `radius-pill` (999px) existe mas está **reservado, sem uso**. Usá-lo exige rever a decisão D11 do portfólio.
 
 Por que um raio só? Variar o raio por componente é uma das formas mais rápidas de um kit parecer incoerente. O Material 3 vai pelo outro caminho (uma escala de cantos, de 0 a totalmente arredondado) e a comparação está em [Aprendendo com Material 3 e Apple HIG](Aprendendo-com-Material-3-e-Apple-HIG).

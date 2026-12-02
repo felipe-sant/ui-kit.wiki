@@ -18,7 +18,7 @@
 - [IconButton](Componente-IconButton)
 - [Icon](Componente-Icon)
 - [Chip](Componente-Chip)
-- [AvailabilityBadge](Componente-AvailabilityBadge)
+- [Badge](Componente-Badge)
 - [Spinner](Componente-Spinner)
 - [Skeleton](Componente-Skeleton)
 - [TextField](Componente-TextField)

@@ -17,7 +17,13 @@ Curto e discreto. Sem bounce, sem entrada em escala e sem parallax.
 
 ### Movimento reduzido
 
-Respeitar `prefers-reduced-motion` e **zerar as durações**. O shimmer do skeleton para com movimento reduzido.
+O movimento reduzido tem duas vias, no mesmo modelo do tema:
+
+- Com `data-motion="reduced"` na raiz da página, o movimento é reduzido, mesmo que o sistema não peça.
+- Sem o atributo `data-motion`, vale a preferência do sistema (`prefers-reduced-motion`).
+- Com o atributo em outro valor (por exemplo `"full"`), a escolha da página manda: as animações continuam mesmo que o sistema peça menos movimento.
+
+O atributo é contrato do kit. Quando o movimento é reduzido, o giro do `Spinner` e o brilho do `Skeleton` param, e `Button` e `IconButton` perdem as transições e o encolher ao clicar.
 
 ## Estados
 
@@ -25,7 +31,7 @@ Respeitar `prefers-reduced-motion` e **zerar as durações**. O shimmer do skele
 | --- | --- |
 | Foco | `:focus-visible`: contorno de 2px em `focus-ring`, afastamento de 2px. Vale para todo controle |
 | Hover em card | `translateY(-3px)` |
-| Hover em botão primário | Escurece o degradê com `filter: brightness()`: 0.94 no claro e 0.82 no escuro |
+| Hover em botão primário | Troca para o degradê vertical de `brand-hover-start` a `brand-hover-end`, com texto em `brand-ink` |
 | Hover em botão secundário | Fundo `bg-raised`, borda `border-control` e texto `text-strong` |
 | Hover em `IconButton` | Fundo `bg-highlight` |
 | Clique | `scale(0.97)` |

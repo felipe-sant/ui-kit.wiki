@@ -23,12 +23,12 @@ Botão de ação.
 | `fullWidth` | `boolean` | Largura de 100% |
 | `icon` | `IconName` | Ícone ao lado do rótulo |
 | `iconPosition` | `"start"` \| `"end"` | |
-| `type` | `"button"` \| `"submit"` \| `"reset"` | |
+| `type` | `"button"` \| `"submit"` \| `"reset"` | Sem ele, vale `"button"` |
 | `disabled` | `boolean` | Opacidade 0.5, sem trocar a cor |
 | `onClick` | função | |
-| `children` | conteúdo | O rótulo |
+| `children` | conteúdo | O rótulo. Obrigatório: um `Button` sem texto não passa na checagem de tipos |
 
-Os valores padrão não estão declarados no arquivo de tipos; confira no código antes de documentar como regra.
+Valores padrão: `variant` `"primary"`, `size` `"md"`, `loading` e `fullWidth` falsos, `iconPosition` `"start"`. Os demais atributos de um botão HTML (referência, `aria-*` e outros) também chegam ao botão.
 
 ## Exemplo
 
@@ -50,16 +50,17 @@ Os valores padrão não estão declarados no arquivo de tipos; confira no códig
 
 ## Estados
 
-- **Hover (primário):** escurece o degradê (`brightness` 0.94 no claro, 0.82 no escuro).
+- **Hover (primário):** troca para um degradê vertical (180 graus) próprio, feito dos tokens `brand-hover-start` e `brand-hover-end`, com o texto em `brand-ink`. Não usa mais filtro de brilho.
 - **Hover (secundário):** fundo `bg-raised`, borda `border-control`, texto `text-strong`.
-- **Clique:** `scale(0.97)`.
+- **Clique:** `scale(0.97)`. Com movimento reduzido, não encolhe e as transições saem (ver [Movimento e estados](Fundamentos-Movimento-e-Estados)).
 - **Foco:** contorno de 2px em `focus-ring`.
-- **Carregando:** spinner, `aria-busy`, cliques ignorados. O botão `aria-disabled` usa cursor `progress`.
+- **Carregando:** o spinner ocupa o lugar do ícone (ou a posição dele, se não houver ícone), com `aria-busy` e `aria-disabled`. Cliques são ignorados e o botão continua recebendo foco. O cursor é `progress`.
 
 ## Acessibilidade
 
 - Altura mínima `hit-min`.
-- Carregando leva `aria-busy`.
+- Carregando leva `aria-busy` e `aria-disabled`, e o botão não perde o foco.
+- O ícone fica fora do nome acessível.
 - O rótulo é obrigatório e é texto.
 
 ## Conteúdo

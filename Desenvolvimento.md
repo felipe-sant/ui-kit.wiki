@@ -2,7 +2,7 @@
 
 Como o repositório está organizado e como trabalhar nele.
 
-> **Estado:** o que está descrito aqui vem dos pull requests [#5](https://github.com/felipe-sant/ui-kit/pull/5) (tokens) e [#6](https://github.com/felipe-sant/ui-kit/pull/6) (catálogo), já mesclados na `main`, e da [issue #8](https://github.com/felipe-sant/ui-kit/issues/8) (base para componentes React), que está **em revisão**: o que vem dela só vale de fato depois que o pull request for mesclado.
+> **Estado:** o que está descrito aqui vem dos pull requests [#5](https://github.com/felipe-sant/ui-kit/pull/5) (tokens) e [#6](https://github.com/felipe-sant/ui-kit/pull/6) (catálogo), já mesclados na `main`, e das issues [#8](https://github.com/felipe-sant/ui-kit/issues/8) (base para componentes React) e [#9](https://github.com/felipe-sant/ui-kit/issues/9) (os 8 componentes do design system), que estão **em revisão**: o que vem delas só vale de fato depois que os pull requests forem mesclados.
 
 ## Requisitos
 
@@ -113,9 +113,11 @@ Essa regra **deixa de valer para componentes**: arquivos `.tsx` precisam ser tra
 
 React e React DOM **nunca entram** no que é gerado. Eles são `peerDependencies` (React 19), ou seja, quem instala o pacote precisa ter o próprio React.
 
-Todas as classes dos componentes começam com **`uk-`**, e um teste acusa, nos arquivos CSS, qual classe está sem o prefixo. Por enquanto o `components.css` traz só o `box-sizing` das classes `uk-`.
+Todas as classes dos componentes começam com **`uk-`**, e um teste acusa, nos arquivos CSS, qual classe está sem o prefixo. O `components.css` traz o estilo dos 8 componentes (na #9, em revisão), todo sobre os tokens. O movimento reduzido tem duas vias: o atributo `data-motion="reduced"` na raiz da página, que manda, ou, sem o atributo, a preferência do sistema.
 
-A entrada pública (`index.js`) está **vazia até o primeiro componente ser portado**: é um módulo válido sem nenhuma exportação. O componente de exemplo vive só nos testes e não é publicado.
+A entrada pública (`index.js`) exporta os 8 componentes (`Badge`, `Button`, `Chip`, `Icon`, `IconButton`, `Skeleton`, `Spinner` e `TextField`) e os tipos `IconName` e `IconSize`, na #9 em revisão. Antes disso estava vazia. O componente de exemplo vive só nos testes e não é publicado.
+
+Os tipos são gerados também para os componentes, em subpastas de `dist/`, e a geração apaga os tipos antigos que sobraram na pasta antes de gerar os novos. O teste do build instala o pacote a partir do `npm pack` num projeto de teste e confere que ele exporta exatamente esses 8 nomes, com tipos.
 
 ## Testes
 
@@ -164,6 +166,6 @@ Antes de adicionar qualquer dependência, o projeto exige conferir se está mant
 
 ## O que o pacote publica
 
-`dist/index.js`, `dist/index.d.ts`, `dist/components.css`, `dist/tokens.css`, a pasta `fonts/` (fontes e licenças) e a licença do projeto. O catálogo (`dist/catalog/`) **não** vai no pacote. O `package.json` aponta `main`, `types` e `exports` para a biblioteca gerada, e expõe `tokens.css` e `components.css` como caminhos públicos.
+`dist/index.js`, os tipos (`dist/index.d.ts` e os dos componentes), `dist/components.css`, `dist/tokens.css`, a pasta `fonts/` (fontes e licenças) e a licença do projeto. O catálogo (`dist/catalog/`) **não** vai no pacote. O `package.json` aponta `main`, `types` e `exports` para a biblioteca gerada, e expõe `tokens.css` e `components.css` como caminhos públicos.
 
 O pacote está marcado como privado, então o npm recusa a publicação. Um teste roda o build e confere a lista exata do que seria publicado; se um arquivo entrar ou sair, ele falha até a lista ser atualizada de propósito.

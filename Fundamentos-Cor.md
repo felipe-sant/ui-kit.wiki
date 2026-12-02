@@ -6,7 +6,7 @@ Todos os valores vêm do arquivo de tokens do design system (versão 1.0.0). Os 
 
 - **Sem branco puro.** O claro parte de `neutral-050` (`#fbf9f5`) e o escuro de `bg-page` (`#191919`). Os dois são neutros **quentes**, não cinza-azulados. O branco puro foi rejeitado por cansar a vista.
 - **Um único acento: o âmbar.** Três tons: `brand-primary` (`#ffcc00`), `brand-variant` (`#f19100`) e `brand-deep` (`#8a5a00`). Os valores **não mudam** entre temas.
-- **O degradê é cor de ação.** `linear-gradient(180deg, brand-primary, brand-variant)`, sempre vertical, igual nos dois temas, com texto em `brand-ink`. Aparece no botão primário e no selo de destaque. Não é fundo de bloco. A única exceção horizontal é uma linha de 2px no topo do rodapé.
+- **O degradê é cor de ação.** `linear-gradient(180deg, brand-primary, brand-variant)`, sempre vertical, igual nos dois temas, com texto em `brand-ink`. No hover do botão primário o degradê é o mesmo, vertical, com os tokens `brand-hover-start` e `brand-hover-end` (abaixo). Aparece no botão primário e no selo de destaque. Não é fundo de bloco. A única exceção horizontal é uma linha de 2px no topo do rodapé.
 - **Cor nunca está sozinha.** Sucesso, aviso e erro sempre vêm com palavra ou ícone.
 
 ## Papéis semânticos
@@ -17,7 +17,9 @@ Todos os valores vêm do arquivo de tokens do design system (versão 1.0.0). Os 
 | --- | --- | --- | --- |
 | `bg-page` | `#fbf9f5` | `#191919` | Fundo da página |
 | `bg-raised` | `#f3f0ea` | `#242422` | Cards, item em hover, rodapé no claro |
-| `bg-placeholder` | `#eae6df` | `#2e2e2e` | Placeholder de imagem e skeleton, com borda de 1px |
+| `bg-placeholder` | `#eae6df` | `#2e2e2e` | Placeholder de imagem, com borda de 1px |
+| `skeleton-base` | `#eae6df` | `#242422` | Fundo do `Skeleton` enquanto carrega |
+| `skeleton-sheen` | `#f3f0ea` | `#302f2c` | Brilho que passa sobre o `Skeleton` |
 | `bg-highlight` | `#fff6db` | `#3a2e10` | Destaque suave de âmbar, hover do botão de ícone |
 
 ### Borda
@@ -25,7 +27,7 @@ Todos os valores vêm do arquivo de tokens do design system (versão 1.0.0). Os 
 | Token | Claro | Escuro | Uso |
 | --- | --- | --- | --- |
 | `border-subtle` | `#dad5cc` | `#3a3a38` | Borda em repouso e divisor. Nunca em controle de formulário |
-| `border-strong` | `#c4beb4` | `#3a3a38` | Botão secundário |
+| `border-strong` | `#c4beb4` | `#69655f` | Botão secundário. No escuro tem 3:1 sobre `bg-page` e já se distingue de `border-subtle` |
 | `border-control` | `#7c7770` | `#6e6a64` | Campo de texto. Tem 3:1 sobre `bg-page` (WCAG 1.4.11) |
 
 ### Texto
@@ -34,7 +36,7 @@ Todos os valores vêm do arquivo de tokens do design system (versão 1.0.0). Os 
 | --- | --- | --- | --- |
 | `text-strong` | `#202020` | `#f2eee7` | Títulos e texto forte |
 | `text-body` | `#4a4643` | `#c9c4bc` | Texto corrido |
-| `text-weak` | `#4a4643` | `#a8a39b` | Texto secundário |
+| `text-weak` | `#565250` | `#a8a39b` | Texto secundário, um degrau abaixo de `text-body` |
 | `text-label` | `#635f5a` | `#918c84` | Rótulos e metadados em mono |
 | `text-link` | `#8a5a00` | `#ffcc00` | Link em texto corrido |
 
@@ -56,6 +58,7 @@ Cada tom tem duas cores: uma superfície suave e uma tinta saturada. Erro de cam
 - `surface-chrome` e `border-chrome`: fundo e borda de cabeçalho e rodapé. No escuro ficam um degrau abaixo da página (`#141210` e `#2c2925`).
 - `overlay`: fundo escurecido atrás de modal.
 - `brand-ink` (`#202020`): texto sobre qualquer fundo âmbar.
+- `brand-hover-start` (`#f0c000` claro, `#d1a700` escuro) e `brand-hover-end` (`#e38800` claro, `#c67700` escuro): início e fim do degradê vertical do hover do botão primário, com texto em `brand-ink`.
 
 ## Escala neutra
 

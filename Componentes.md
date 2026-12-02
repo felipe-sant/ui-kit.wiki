@@ -1,6 +1,6 @@
 # Componentes
 
-Versão 1.0.0 do design system: **8 componentes**, estilizados por um CSS único sobre os tokens. Todas as classes têm o prefixo `pf-`.
+Versão 1.0.0 do design system: **8 componentes**, estilizados por um CSS único sobre os tokens. Todas as classes têm o prefixo `uk-`.
 
 | Componente | Para que serve | Página |
 | --- | --- | --- |
@@ -8,7 +8,7 @@ Versão 1.0.0 do design system: **8 componentes**, estilizados por um CSS único
 | `IconButton` | Botão quadrado só de ícone | [IconButton](Componente-IconButton) |
 | `Icon` | Ícone SVG decorativo | [Icon](Componente-Icon) |
 | `Chip` | Etiqueta de tecnologia ou categoria | [Chip](Componente-Chip) |
-| `AvailabilityBadge` | Selo de estado positivo | [AvailabilityBadge](Componente-AvailabilityBadge) |
+| `Badge` | Selo de estado, em três tons | [Badge](Componente-Badge) |
 | `Spinner` | Ação em curso | [Spinner](Componente-Spinner) |
 | `Skeleton` | Conteúdo carregando | [Skeleton](Componente-Skeleton) |
 | `TextField` | Campo de texto com rótulo, dica e erro | [TextField](Componente-TextField) |
@@ -35,4 +35,4 @@ Cada página segue o mesmo roteiro, inspirado em como Material 3 e Apple HIG doc
 
 ## Origem
 
-Os componentes do design system foram **recriados à mão** a partir do repositório do portfólio. Cada README de componente cita o arquivo de origem. Isso importa: existe uma versão no portfólio e outra no kit, e elas podem divergir. O [Roadmap](Roadmap-do-pacote-npm) trata de como o portfólio passa a consumir o pacote.
+Os componentes do design system foram **recriados à mão** a partir do repositório do portfólio. Isso importa: existe uma versão no portfólio e outra no kit, e elas podem divergir. Já há diferenças de propósito, como o `AvailabilityBadge` que virou `Badge` com tons. O [Roadmap](Roadmap-do-pacote-npm) trata de como o portfólio passa a consumir o pacote.

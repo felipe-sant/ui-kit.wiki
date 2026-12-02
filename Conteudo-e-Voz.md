@@ -43,7 +43,7 @@ Cada regra de voz aparece em algum componente:
 
 | Regra | Componente |
 | --- | --- |
-| Rótulo vem de quem consome | `Button`, `AvailabilityBadge`, `IconButton` (`label`) |
+| Rótulo vem de quem consome | `Button`, `Badge`, `IconButton` (`label`) |
 | Rótulo de campo em caixa alta mono | `TextField` |
 | Erro com mensagem escrita | `TextField` (`error`) |
-| Selo sempre com texto | `AvailabilityBadge` |
+| Selo sempre com texto | `Badge` |

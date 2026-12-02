@@ -4,7 +4,7 @@ Etiqueta de tecnologia ou categoria.
 
 ## Aparência
 
-- Fonte mono, 11px.
+- Fonte mono por padrão, 11px. Com `font="body"`, usa a fonte do corpo.
 - Borda de 1px em `border-subtle`, raio `radius`.
 - Texto em `text-body`, fundo transparente.
 
@@ -13,11 +13,13 @@ Etiqueta de tecnologia ou categoria.
 | Propriedade | Tipo | Observação |
 | --- | --- | --- |
 | `children` | conteúdo | O texto, com a grafia oficial (`TypeScript`) |
+| `font` | `"mono"` \| `"body"` | Opcional. Sem ele, vale `"mono"` |
 
 ## Exemplo
 
 ```tsx
 <Chip>TypeScript</Chip>
+<Chip font="body">Acessibilidade</Chip>
 ```
 
 ## Quando não usar

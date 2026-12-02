@@ -10,10 +10,15 @@ Campo de texto com rótulo, dica e mensagem de erro.
 | `hint` | `string` | Texto de ajuda abaixo do campo |
 | `error` | `string` | Mensagem de erro |
 | `multiline` | `boolean` | Vira `textarea` |
-| `rows` | `number` | Linhas do `textarea` |
+| `rows` | `number` | Linhas do `textarea`. Sem ele, vale 4 |
 | `required` | `boolean` | Mostra o asterisco |
 | `reserveMessageSpace` | `boolean` | Reserva a linha da mensagem para o campo não crescer |
-| `type`, `name`, `value`, `defaultValue`, `placeholder`, `maxLength`, `disabled`, `onChange`, `onBlur` | | Repassados ao campo |
+| `focusOnError` | `boolean` | Leva o foco ao campo quando o erro aparece. Ver abaixo |
+| `announceError` | `boolean` | Anuncia o erro com `role="alert"`. Sem ele, vale verdadeiro |
+| `describedBy` | `string` | Ids extras que descrevem o campo, somados à mensagem |
+| `labelAddon` | conteúdo | Algo ao lado do rótulo |
+| `inputRef` | referência | Aponta para o campo (`input` ou `textarea`) |
+| `type`, `name`, `value`, `defaultValue`, `placeholder`, `maxLength`, `autoComplete`, `inputMode`, `disabled`, `onChange`, `onBlur` | | Repassados ao campo. `type` vale `"text"` por padrão |
 
 ## Exemplo
 
@@ -39,13 +44,14 @@ Campo de texto com rótulo, dica e mensagem de erro.
 
 ## Acessibilidade
 
-- O erro tem `role="alert"` e o campo recebe `aria-invalid`.
+- O erro tem `role="alert"` (a menos que `announceError` seja falso) e o campo recebe `aria-invalid`.
+- Dica e erro descrevem o campo (`aria-describedby`). Com erro, a dica não aparece. Dica ou erro vazios contam como ausentes.
 - O asterisco de obrigatório é desenhado por CSS e fica **fora** do nome acessível.
 - Foco com contorno de 2px em `focus-ring`.
 
-## O que esta versão não tem
+## Foco no erro
 
-O portfólio tem a propriedade `focusOnError`, que leva o foco ao primeiro campo inválido no envio. O kit **não traz**. Quem consome precisa fazer isso por conta própria até a propriedade ser portada. A regra do portfólio: só no primeiro campo inválido do envio, **nunca** na validação por `blur`, que prenderia o foco.
+Com `focusOnError`, o foco vai ao campo **só quando o erro passa de vazio para preenchido**. Renderizar de novo com o mesmo erro não devolve o foco. A regra do portfólio continua valendo: use no primeiro campo inválido do envio, **nunca** na validação por `blur`, que prenderia o foco.
 
 ## Reserva de espaço
 

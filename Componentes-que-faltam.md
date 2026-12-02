@@ -31,8 +31,6 @@ A lista abaixo é uma **proposta de triagem** feita só pelo nome e pela documen
 | `FilterGroup` | Grupo de botões de filtro (`aria-pressed`) |
 | `RadioChipGroup` | Opções exclusivas em forma de chip |
 
-Falta também a propriedade `focusOnError` do `TextField` (ver [TextField](Componente-TextField)).
-
 ### Camadas
 
 | Componente | O que é | Observação |
@@ -94,17 +92,13 @@ Formam um conjunto coeso para renderizar documentos. Podem virar um **pacote sep
 
 ## Ícones que faltam
 
-O portfólio tem 25 ícones e o kit 14. Faltam **11**:
-
-`chevronLeft`, `chevronRight`, `pin`, `check`, `github`, `linkedin`, `file`, `zoomIn`, `star`, `motion`, `settings`.
-
-`github` e `linkedin` são marcas, e não ícones de interface. Vale decidir se entram no kit ou ficam com o consumidor.
+O portfólio tem 25 ícones e o kit 23. Faltam **2**: `github` e `linkedin`. São marcas, e não ícones de interface. Vale decidir se entram no kit ou ficam com o consumidor.
 
 ## Componentes que nenhum dos dois tem
 
 Comparando com Material 3 e Apple HIG (ver [Aprendendo com Material 3 e Apple HIG](Aprendendo-com-Material-3-e-Apple-HIG)), o kit não tem e pode precisar:
 
-- `Badge` com tons (sucesso, aviso, erro) e `Banner`. O handoff original do portfólio previa os dois.
+- `Banner`. O handoff original do portfólio previa um `Banner` e um `Badge` genéricos; o `Badge` com tons (sucesso, aviso e perigo) já está no kit.
 - Botão com papel **destrutivo**.
 - Checkbox, radio e switch como controles próprios.
 - Select e dropdown.

@@ -29,15 +29,15 @@ Sucesso, aviso e erro sempre vêm com palavra ou ícone. O erro de campo tem íc
 | --- | --- |
 | `IconButton` | `label` obrigatório, vira `aria-label` |
 | `Button` com `loading` | `aria-busy` e cliques ignorados |
-| `Skeleton` | `aria-hidden="true"`. O carregamento é anunciado em outro lugar |
+| `Skeleton` | `aria-hidden="true"`. Com `announceLabel`, uma região de status só para leitor de tela anuncia o carregamento |
 | `Spinner` | Sem `label` é decorativo (`aria-hidden`). Com `label` vira `role="status"` e anuncia o texto |
 | `Icon` | Decorativo (`aria-hidden`) |
 | `TextField` | Erro com `role="alert"` e `aria-invalid`. O asterisco de obrigatório é CSS e fica fora do nome acessível |
-| `AvailabilityBadge` | Sempre com texto escrito |
+| `Badge` | Sempre com texto escrito; o ponto é `aria-hidden` |
 
 ## Movimento
 
-Respeitar `prefers-reduced-motion`. Durações vão a zero e o shimmer do skeleton para.
+Respeitar `prefers-reduced-motion`, ou o atributo `data-motion="reduced"` na raiz da página, que manda. O giro do spinner e o brilho do skeleton param, e botões perdem as transições e o encolher ao clicar.
 
 ## O que o código não prova
 

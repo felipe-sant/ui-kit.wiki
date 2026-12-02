@@ -1,20 +1,22 @@
 # Pontos a revisar
 
-Inconsistências encontradas ao ler o design system. **Nada foi alterado.** São registros para decidir.
+Inconsistências encontradas ao ler o design system. Os itens marcados como resolvidos foram fechados; nos demais **nada foi alterado** e são registros para decidir.
 
-## 1. Texto corrido e texto secundário iguais no tema claro
+## 1. Texto corrido e texto secundário iguais no tema claro (resolvido)
 
 `text-body` e `text-weak` valem `#4a4643` no tema claro. No escuro são diferentes (`#c9c4bc` e `#a8a39b`).
 
 Efeito: no claro, o texto secundário não se distingue do corrido pela cor. O README do design system diz que `text-weak` foi **escurecido para passar contraste**, o que pode explicar o valor, mas então o papel deixa de existir no tema claro.
 
-Pergunta: é intencional? Se sim, vale documentar. Se não, qual tom intermediário passa 4,5:1?
+Resolvido na [issue #9](https://github.com/felipe-sant/ui-kit/issues/9): `text-weak` no tema claro passou a `#565250`, um degrau abaixo de `text-body`. A decisão é do usuário e a alteração está na branch da #9, em revisão. Até o pull request ser mesclado, o valor que vale na `main` continua `#4a4643`.
 
-## 2. Borda sutil e borda forte iguais no tema escuro
+## 2. Borda sutil e borda forte iguais no tema escuro (resolvido)
 
 `border-subtle` e `border-strong` valem `#3a3a38` no tema escuro. No claro são `#dad5cc` e `#c4beb4`.
 
 Efeito: no escuro o botão secundário (`border-strong`) tem a mesma borda de um divisor (`border-subtle`). O papel "controle secundário" some.
+
+Resolvido na [issue #9](https://github.com/felipe-sant/ui-kit/issues/9): `border-strong` no escuro passou a `#69655f`, com 3:1 sobre o fundo da página. A alteração está na branch da #9, em revisão; até o merge, a `main` mantém `#3a3a38`.
 
 ## 3. Tokens de movimento não estão no arquivo de tokens
 
@@ -36,9 +38,9 @@ Não existem `space-7`, `space-9` nem `space-11`. Pode ser intencional. Falta o 
 
 O design system usa `[data-theme="dark"]` e o portfólio, segundo o registro de decisões (D22), trocava o tema só por `prefers-color-scheme`. O CSS gerado suporta os dois: o atributo manda, e sem ele vale a preferência do sistema.
 
-## 8. Componente `AvailabilityBadge` com nome específico
+## 8. Componente `AvailabilityBadge` com nome específico (resolvido)
 
-É um selo de sucesso. Ver [AvailabilityBadge](Componente-AvailabilityBadge).
+No kit virou o `Badge`, com os tons de sucesso, aviso e perigo. Ver [Badge](Componente-Badge).
 
 ## 9. Componentes recriados à mão
 
@@ -48,9 +50,9 @@ Cada README de componente diz "recriado à mão a partir do repositório do port
 
 Hoje o design system vive num artefato do claude.ai. Esta wiki é a primeira cópia no GitHub. Enquanto o pacote não existir, a fonte de verdade dos tokens está fora do repositório.
 
-## 11. O catálogo confirma os itens 1 e 2
+## 11. O catálogo confirma os itens 1 e 2 (resolvido)
 
-No [catálogo visual](Desenvolvimento), as amostras de `text-body` e `text-weak` aparecem idênticas no tema claro, e as de `border-subtle` e `border-strong` aparecem idênticas no escuro. Os valores são os mesmos do design system, então a decisão continua sendo sua.
+No [catálogo visual](Desenvolvimento), as amostras de `text-body` e `text-weak` apareciam idênticas no tema claro, e as de `border-subtle` e `border-strong` no escuro. Os itens 1 e 2 foram resolvidos com os valores aprovados na issue #9, então o catálogo passa a mostrá-los diferentes quando a #9 for mesclada.
 
 ## 12. Contraste do botão pressionado no catálogo
 
