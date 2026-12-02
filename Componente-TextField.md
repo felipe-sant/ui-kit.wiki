@@ -57,7 +57,9 @@ Campo de texto com rótulo, dica e mensagem de erro.
 - o texto do erro troca de um para outro, mesmo depois de ter focado o primeiro;
 - a opção é ligada com um erro que já estava presente;
 - o erro fica vazio;
-- o mesmo erro é renderizado de novo. A regra do portfólio continua valendo: use no primeiro campo inválido do envio, **nunca** na validação por `blur`, que prenderia o foco.
+- o mesmo erro é renderizado de novo.
+
+A regra do portfólio continua valendo: use no primeiro campo inválido do envio, **nunca** na validação por `blur`, que prenderia o foco.
 
 ## Reserva de espaço
 
