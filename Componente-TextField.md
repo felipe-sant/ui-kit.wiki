@@ -10,14 +10,14 @@ Campo de texto com rótulo, dica e mensagem de erro.
 | `hint` | `string` | Texto de ajuda abaixo do campo |
 | `error` | `string` | Mensagem de erro |
 | `multiline` | `boolean` | Vira `textarea` |
-| `rows` | `number` | Linhas do `textarea`. Sem ele, vale 4 |
-| `required` | `boolean` | Mostra o asterisco |
+| `rows` | `number` | Linhas do `textarea`. Sem ele, vale 4. O mínimo é 1. Ver [Decisões de comportamento](#decisões-de-comportamento) |
+| `required` | `boolean` | Mostra o asterisco e avisa o leitor de tela. **Não liga a validação do navegador**. Ver [Decisões de comportamento](#decisões-de-comportamento) |
 | `reserveMessageSpace` | `boolean` | Reserva a linha da mensagem para o campo não crescer |
 | `focusOnError` | `boolean` | Leva o foco ao campo quando o erro aparece. Ver abaixo |
 | `announceError` | `boolean` | Anuncia o erro com `role="alert"`. Sem ele, vale verdadeiro |
 | `describedBy` | `string` | Ids extras que descrevem o campo, somados à mensagem |
 | `labelAddon` | conteúdo | Algo ao lado do rótulo |
-| `inputRef` | referência | Aponta para o campo (`input` ou `textarea`) |
+| `inputRef` | referência (objeto ou função) | Aponta para o campo (`input` ou `textarea`). Ver [Decisões de comportamento](#decisões-de-comportamento) |
 | `type`, `name`, `value`, `defaultValue`, `placeholder`, `maxLength`, `autoComplete`, `inputMode`, `disabled`, `onChange`, `onBlur` | | Repassados ao campo. `type` vale `"text"` por padrão |
 
 ## Exemplo
@@ -60,6 +60,14 @@ Campo de texto com rótulo, dica e mensagem de erro.
 - o mesmo erro é renderizado de novo.
 
 A regra do portfólio continua valendo: use no primeiro campo inválido do envio, **nunca** na validação por `blur`, que prenderia o foco.
+
+## Decisões de comportamento
+
+Três pontos que surpreendiam quem usa o componente, e o que ficou decidido para cada um (issue #26):
+
+- **Número de linhas (corrigido).** O navegador trata zero linhas como 2, o que enganava. Agora `rows` tem mínimo de 1: zero e números negativos viram 1. Decimais usam só a parte inteira (2,5 vira 2; 0,5 vira 1). Um valor que não é número de verdade, ou é infinito, volta ao padrão de 4. O padrão de 4 linhas não mudou, e o campo de uma linha continua sem `rows`.
+- **Referência ao campo (corrigido).** `inputRef` aceita os dois formatos do React: um objeto (`useRef`, `createRef`) ou uma função. A função recebe o `input` ou a `textarea` quando o campo aparece (e a nova `textarea` se o campo trocar para várias linhas) e é avisada com `null` quando ele sai da tela. Se ela devolver uma função de limpeza, essa função roda no lugar desse aviso. O foco no erro funciona com os dois formatos.
+- **Campo obrigatório (mantido de propósito).** `required` mostra o asterisco e marca o campo como obrigatório para o leitor de tela (`aria-required`), mas **não** coloca o atributo `required` do navegador. Por isso o navegador não bloqueia o envio nem mostra a mensagem própria dele. Foi decidido assim: validar o formulário e mostrar o `error` é responsabilidade de quem usa o kit.
 
 ## Reserva de espaço
 
