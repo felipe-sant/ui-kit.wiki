@@ -18,6 +18,34 @@ Passo de `space-1` a `space-16`, em `rem`. Os valores de `space-1` a `space-6` c
 | `space-16` | 4rem | Entre blocos de página |
 | `hit-min` | 2,75rem | **Alvo mínimo de toque** (44px) |
 
+### Layout
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `container-max` | 73,75rem | Largura máxima do conteúdo |
+| `header-height` | 4rem | Altura do cabeçalho |
+| `measure` | 34rem | Medida de leitura do texto corrido |
+| `pad-page` | `clamp(1.25rem, 4vw, 3rem)` | Espaço lateral da página |
+| `pad-card` | `clamp(1.25rem, 3vw, 2.125rem)` | Espaço interno de cartão |
+| `pad-control-y` | `space-3` | Espaço vertical de controle |
+| `pad-control-x` | `space-5` | Espaço horizontal de controle |
+| `border-width` | 1px | Borda padrão |
+| `border-width-active` | 2px | Borda de item ativo e espessura do anel de foco |
+| `focus-offset` | 2px | Afastamento do anel de foco |
+| `ratio-media` | `16 / 9` | Proporção de imagem e vídeo |
+
+```css
+.pagina {
+    max-width: var(--container-max);
+    padding-inline: var(--pad-page);
+}
+
+.imagem {
+    aspect-ratio: var(--ratio-media);
+    border: var(--border-width) solid var(--border-subtle);
+}
+```
+
 A escala não tem `space-7`, `space-9` nem `space-11`. Os tokens não dizem se isso foi intencional; se for, vale registrar o motivo.
 
 `hit-min` é a regra de toque. Todo controle (`Button`, `IconButton`, `TextField`) tem pelo menos essa altura. A Apple usa 44pt pelo mesmo motivo: o dedo é impreciso.

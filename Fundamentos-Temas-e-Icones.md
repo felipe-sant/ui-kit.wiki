@@ -17,6 +17,50 @@ Alguns tokens são específicos de tema além da cor: `brand-hover-start` e `bra
 - `data-theme="dark"` na raiz ativa o escuro.
 - Sem o atributo, o escuro vale quando o sistema prefere escuro.
 - `data-theme="light"` vence a preferência do sistema.
+- O tema claro declara `color-scheme: light` e o escuro declara `color-scheme: dark`, pelas mesmas vias (atributo ou preferência do sistema). Assim, barras de rolagem e controles nativos acompanham o tema.
+
+### Faixa escura
+
+Um bloco marcado com `data-surface="band"` usa `brand-variant` no anel de foco (`--focus-ring`), nos dois temas, para o foco continuar visível sobre a faixa escura. Fora dele, o anel segue a cor de cada tema. O fundo da faixa é `surface-chrome`: no claro vale o mesmo que o fundo da página, e no escuro vale `#141210`.
+
+```html
+<footer data-surface="band">
+    <a href="/contato">Contato</a>
+</footer>
+```
+
+### Código e degradê da marca
+
+As cores de código são tokens de cor com valor nos dois temas: `code-bg`, `code-text`, `code-comment`, `code-keyword`, `code-string`, `code-number`, `code-function` e `code-type`. Cada cor de texto passa de 4,5:1 sobre `code-bg`. O degradê da marca é o token `brand-gradient` (vertical, de `brand-primary` a `brand-variant`), igual nos dois temas.
+
+```css
+pre {
+    background-color: var(--code-bg);
+    color: var(--code-text);
+}
+
+.destaque {
+    background-image: var(--brand-gradient);
+}
+```
+
+### Como importar
+
+| Arquivo | O que traz | Obrigatório |
+| --- | --- | --- |
+| `@felipe-sant/ui-kit/tokens.css` | Tokens, temas, movimento reduzido e faixa escura | Sim |
+| `@felipe-sant/ui-kit/fonts.css` | Declaração das 7 fontes incluídas e da reserva da IBM Plex Sans | Recomendado: sem ele a fonte cai na genérica |
+| `@felipe-sant/ui-kit/components.css` | Estilo dos componentes | Se usar os componentes |
+| `@felipe-sant/ui-kit/base.css` | Reset, corpo, títulos de 1 a 4 e foco visível | Opcional |
+
+```css
+@import "@felipe-sant/ui-kit/tokens.css";
+@import "@felipe-sant/ui-kit/fonts.css";
+@import "@felipe-sant/ui-kit/base.css";
+@import "@felipe-sant/ui-kit/components.css";
+```
+
+O `base.css` é opcional: tokens, fontes e componentes não dependem dele. Ele usa só tokens e não inclui estilo de link, de parágrafo, rolagem nem o corte global de animações, porque os tokens de duração a zero já cobrem os componentes do kit.
 
 Quem controla a troca (um `ThemeToggle` no kit, ou o consumidor) ainda é uma decisão aberta, descrita no [Roadmap](Roadmap-do-pacote-npm). Ver também [Desenvolvimento](Desenvolvimento).
 

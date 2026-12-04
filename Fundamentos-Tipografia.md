@@ -4,11 +4,19 @@
 
 | Token | Família | Uso |
 | --- | --- | --- |
-| `heading` | Bricolage Grotesque | Títulos. Peso 700, `display` em 800, com `letter-spacing` negativo |
-| `body` | IBM Plex Sans | Corpo, botões e campos |
+| `heading` | Bricolage Grotesque | Títulos. Pesos de 600 a 800 declarados. Peso 700, `display` em 800, com `letter-spacing` negativo |
+| `body` | IBM Plex Sans | Corpo, botões e campos. A pilha inclui a reserva `IBM Plex Sans Fallback` |
 | `mono` | IBM Plex Mono | Rótulos, chips, datas e valores tabulares |
 
 Cada família tem uma pilha de reserva: `"Bricolage Grotesque", system-ui, sans-serif` e equivalentes. As fontes são **arquivos próprios** (`woff2` na pasta de fontes do kit). Não se carrega de CDN.
+
+### Arquivo de fontes
+
+O `fonts.css` do pacote declara as 7 fontes incluídas (Bricolage Grotesque, IBM Plex Sans 400, 500, 600 e 700, e IBM Plex Mono 400 e 500), todas com `font-display: swap`. Ele também declara a `IBM Plex Sans Fallback`, uma fonte de reserva baseada na Arial, com tamanho e altura ajustados, nos 4 pesos da Plex Sans, para o texto não pular quando a fonte carrega.
+
+```css
+@import "@felipe-sant/ui-kit/fonts.css";
+```
 
 Licenças: as três famílias são OFL (Open Font License), cujos textos acompanham o design system.
 

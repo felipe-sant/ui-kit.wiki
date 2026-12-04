@@ -109,7 +109,7 @@ Essa regra **deixa de valer para componentes**: arquivos `.tsx` precisam ser tra
 
 - `index.js`, só em formato **ESM** (sem CommonJS);
 - `index.d.ts`, os **tipos**, gerados pelo `tsc`. Como o código usa imports com `.ts`, o build reescreve essas extensões nos tipos gerados para o consumidor conseguir ler;
-- `tokens.css` e `components.css`, dois arquivos de estilo que o consumidor importa à parte. Não há CSS Modules nem estilo embutido no código.
+- `tokens.css`, `fonts.css`, `base.css` (opcional) e `components.css`, arquivos de estilo que o consumidor importa à parte. Não há CSS Modules nem estilo embutido no código.
 
 React e React DOM **nunca entram** no que é gerado. Eles são `peerDependencies` (React 19), ou seja, quem instala o pacote precisa ter o próprio React.
 
@@ -166,6 +166,6 @@ Antes de adicionar qualquer dependência, o projeto exige conferir se está mant
 
 ## O que o pacote publica
 
-`dist/index.js`, os tipos (`dist/index.d.ts` e os dos componentes), `dist/components.css`, `dist/tokens.css`, a pasta `fonts/` (fontes e licenças) e a licença do projeto. O catálogo (`dist/catalog/`) **não** vai no pacote. O `package.json` aponta `main`, `types` e `exports` para a biblioteca gerada, e expõe `tokens.css` e `components.css` como caminhos públicos.
+`dist/index.js`, os tipos (`dist/index.d.ts` e os dos componentes), `dist/components.css`, `dist/tokens.css`, `dist/fonts.css`, `dist/base.css`, a pasta `fonts/` (fontes e licenças) e a licença do projeto. O catálogo (`dist/catalog/`) **não** vai no pacote. O `package.json` aponta `main`, `types` e `exports` para a biblioteca gerada, e expõe `tokens.css`, `fonts.css`, `base.css` e `components.css` como caminhos públicos.
 
 O pacote está marcado como privado, então o npm recusa a publicação. Um teste roda o build e confere a lista exata do que seria publicado; se um arquivo entrar ou sair, ele falha até a lista ser atualizada de propósito.

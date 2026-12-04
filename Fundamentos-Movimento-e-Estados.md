@@ -8,12 +8,29 @@ Curto e discreto. Sem bounce, sem entrada em escala e sem parallax.
 | --- | --- |
 | Easing `cubic-bezier(0.2, 0, 0.2, 1)` | Padrão do sistema (`--ease`) |
 | 120ms | Cor, borda, fundo e escala de clique nos componentes (`--dur-fast`) |
-| 180ms e 320ms | Citados no README do design system como durações do sistema |
+| 180ms | Transições de duração média (`--dur-base`) |
+| 320ms | Transições lentas (`--dur-slow`) |
+| 150ms | Troca de página (`--dur-page`) |
+| 60ms | Atraso entre itens que entram em sequência (`--stagger`) |
 | 700ms | Uma volta do spinner (`--dur-spin`) |
 | 1,4s | Um ciclo do brilho do skeleton (`--dur-shimmer`) |
 | `scale(0.97)` | Efeito de clique no botão (`--press-scale`) |
 
-**Atenção:** o arquivo de tokens (`tokens.json`) ainda **não tem seção de movimento**. As durações e o easing existem só no CSS dos componentes e no texto do README. Isso entra no [Roadmap](Roadmap-do-pacote-npm) como decisão aberta.
+Todos esses valores são tokens no `tokens.css`. A duração do letreiro (22s) não é token do kit: fica no portfólio.
+
+```css
+.cartao {
+    transition: background-color var(--dur-fast) var(--ease);
+}
+
+.cartao:active {
+    transform: scale(var(--press-scale));
+}
+
+.lista-item {
+    animation-delay: calc(var(--stagger) * var(--indice));
+}
+```
 
 ### Movimento reduzido
 
@@ -25,11 +42,27 @@ O movimento reduzido tem duas vias, no mesmo modelo do tema:
 
 O atributo é contrato do kit. Quando o movimento é reduzido, o giro do `Spinner` e o brilho do `Skeleton` param, e `Button` e `IconButton` perdem as transições e o encolher ao clicar.
 
+#### Valores reduzidos nos tokens
+
+O próprio `tokens.css` troca os valores quando o movimento é reduzido, pelas duas vias acima:
+
+| Token | Normal | Reduzido |
+| --- | --- | --- |
+| `--dur-fast`, `--dur-base`, `--dur-slow`, `--dur-page`, `--dur-shimmer`, `--dur-spin`, `--stagger` | 120ms, 180ms, 320ms, 150ms, 1,4s, 700ms, 60ms | `0ms` |
+| `--press-scale` | `0.97` | `1` |
+| `--ease` | `cubic-bezier(0.2, 0, 0.2, 1)` | não muda |
+
+Quem usa os tokens de duração, de atraso e de escala ganha o movimento reduzido sem escrever regra própria.
+
+```html
+<html data-motion="reduced">
+```
+
 ## Estados
 
 | Estado | Tratamento |
 | --- | --- |
-| Foco | `:focus-visible`: contorno de 2px em `focus-ring`, afastamento de 2px. Vale para todo controle |
+| Foco | `:focus-visible`: contorno com a espessura de `border-width-active` (2px) em `focus-ring`, afastamento de `focus-offset` (2px). Vale para todo controle |
 | Hover em card | `translateY(-3px)` |
 | Hover em botão primário | Troca para o degradê vertical de `brand-hover-start` a `brand-hover-end`, com texto em `brand-ink` |
 | Hover em botão secundário | Fundo `bg-raised` e texto `text-strong`; a borda segue em `border-control`, igual ao repouso |
