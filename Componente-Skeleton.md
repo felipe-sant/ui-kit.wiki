@@ -19,7 +19,7 @@ Marcador de conteúdo carregando, na **forma** do conteúdo real.
 | `media` | Proporção 16:9 |
 | `photo` | Proporção 1:1 |
 | `card` | Altura de 6,5rem |
-| `fill` | Preenche o contêiner pai (posição absoluta) |
+| `fill` | Preenche o elemento em volta (posição absoluta). Ver [Forma fill](#forma-fill) |
 
 ## Exemplo
 
@@ -27,6 +27,16 @@ Marcador de conteúdo carregando, na **forma** do conteúdo real.
 <Skeleton shape="title" width="medium" />
 <Skeleton shape="line" width="full" />
 <Skeleton shape="media" width="full" />
+```
+
+### Forma fill
+
+A forma `fill` se posiciona em relação ao elemento em volta e acompanha os cantos dele. Por isso o elemento em volta precisa ter **posição própria** (por exemplo, `position: relative`): sem isso, o esqueleto se prende a um elemento mais distante da página. Ele também precisa ter **altura**, porque a forma `fill` não tem altura sozinha e, sem isso, não aparece.
+
+```tsx
+<div style={{ position: "relative", height: "12rem" }}>
+    <Skeleton shape="fill" />
+</div>
 ```
 
 ## Aparência
