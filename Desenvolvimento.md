@@ -2,7 +2,7 @@
 
 Como o repositório está organizado e como trabalhar nele.
 
-> **Estado:** o que está descrito aqui vem dos pull requests [#5](https://github.com/felipe-sant/ui-kit/pull/5) (tokens) e [#6](https://github.com/felipe-sant/ui-kit/pull/6) (catálogo), já mesclados na `main`, e das issues [#8](https://github.com/felipe-sant/ui-kit/issues/8) (base para componentes React) e [#9](https://github.com/felipe-sant/ui-kit/issues/9) (os 8 componentes do design system), que estão **em revisão**: o que vem delas só vale de fato depois que os pull requests forem mesclados.
+> **Estado:** o que está descrito aqui vem dos pull requests [#5](https://github.com/felipe-sant/ui-kit/pull/5) (tokens) e [#6](https://github.com/felipe-sant/ui-kit/pull/6) (catálogo), já mesclados na `main`, e das issues [#8](https://github.com/felipe-sant/ui-kit/issues/8) (base para componentes React) e [#9](https://github.com/felipe-sant/ui-kit/issues/9) (os 8 componentes do design system), também já mesclados na `main` (pull requests #11 e #12).
 
 ## Requisitos
 
@@ -81,7 +81,8 @@ Os tamanhos de texto estão em **rem**.
 
 - as **cores**, agrupadas por papel, com o valor nos dois temas e a descrição de uso;
 - a **tipografia**, com as fontes reais;
-- o **espaço**, o **raio** e a **sombra**.
+- o **espaço**, o **raio** e a **sombra**;
+- os **23 ícones** do kit, em grade, com o nome de cada um e em 24 pixels.
 
 Abra `dist/catalog/index.html` direto no navegador, sem servidor. No topo há três botões: **Automático** (segue o sistema), **Claro** e **Escuro**. A escolha fica lembrada e é aplicada logo ao abrir.
 
@@ -113,9 +114,9 @@ Essa regra **deixa de valer para componentes**: arquivos `.tsx` precisam ser tra
 
 React e React DOM **nunca entram** no que é gerado. Eles são `peerDependencies` (React 19), ou seja, quem instala o pacote precisa ter o próprio React.
 
-Todas as classes dos componentes começam com **`uk-`**, e um teste acusa, nos arquivos CSS, qual classe está sem o prefixo. O `components.css` traz o estilo dos 8 componentes (na #9, em revisão), todo sobre os tokens. O movimento reduzido tem duas vias: o atributo `data-motion="reduced"` na raiz da página, que manda, ou, sem o atributo, a preferência do sistema.
+Todas as classes dos componentes começam com **`uk-`**, e um teste acusa, nos arquivos CSS, qual classe está sem o prefixo. O `components.css` traz o estilo dos 8 componentes (mesclado na #9), todo sobre os tokens. O movimento reduzido tem duas vias: o atributo `data-motion="reduced"` na raiz da página, que manda, ou, sem o atributo, a preferência do sistema.
 
-A entrada pública (`index.js`) exporta os 8 componentes (`Badge`, `Button`, `Chip`, `Icon`, `IconButton`, `Skeleton`, `Spinner` e `TextField`) e os tipos `IconName` e `IconSize`, na #9 em revisão. Antes disso estava vazia. O componente de exemplo vive só nos testes e não é publicado.
+A entrada pública (`index.js`) exporta os 8 componentes (`Badge`, `Button`, `Chip`, `Icon`, `IconButton`, `Skeleton`, `Spinner` e `TextField`) e os tipos `IconName` e `IconSize`, mesclados na #9. Antes disso estava vazia. O componente de exemplo vive só nos testes e não é publicado.
 
 Os tipos são gerados também para os componentes, em subpastas de `dist/`, e a geração apaga os tipos antigos que sobraram na pasta antes de gerar os novos. O teste do build instala o pacote a partir do `npm pack` num projeto de teste e confere que ele exporta exatamente esses 8 nomes, com tipos.
 

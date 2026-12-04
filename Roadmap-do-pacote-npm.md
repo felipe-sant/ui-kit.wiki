@@ -8,9 +8,9 @@ Objetivo: publicar `@felipe-sant/ui-kit` no npm, com tokens e componentes reutil
 | --- | --- |
 | Tokens em arquivo único e geração do CSS | Pronto, mesclado no [PR #5](https://github.com/felipe-sant/ui-kit/pull/5) |
 | Catálogo visual dos tokens | Pronto, mesclado no [PR #6](https://github.com/felipe-sant/ui-kit/pull/6) |
-| Componentes (os 8 do design system) | Em revisão ([issue #9](https://github.com/felipe-sant/ui-kit/issues/9)), vira pronta quando o pull request for mesclado: `Badge` (no lugar do `AvailabilityBadge`), `Button`, `Chip`, `Icon`, `IconButton`, `Skeleton`, `Spinner` e `TextField`, com 23 ícones, estilos em `components.css` e testes. Dois ajustes de tokens e quatro tokens novos entram junto |
-| Base para componentes React | Em revisão ([issue #8](https://github.com/felipe-sant/ui-kit/issues/8)), vira pronta quando o pull request for mesclado: React 19 como dependência de pares, build, dois arquivos de estilo, prefixo `uk-` e testes de componente com acessibilidade |
-| Pacote publicável | Quase. Tem lista de arquivos, proteção contra publicação acidental ([issue #4](https://github.com/felipe-sant/ui-kit/issues/4)), build e, na branch da #9 em revisão, os componentes; falta, entre outras coisas, mesclar a #9 e remover o `private`. Ver as decisões ainda abertas em Entrega: escopo `@felipe-sant` no npm, processo de versão e confirmação da licença |
+| Componentes (os 8 do design system) | Pronto, mesclado no [PR #12](https://github.com/felipe-sant/ui-kit/pull/12) ([issue #9](https://github.com/felipe-sant/ui-kit/issues/9)): `Badge` (no lugar do `AvailabilityBadge`), `Button`, `Chip`, `Icon`, `IconButton`, `Skeleton`, `Spinner` e `TextField`, com 23 ícones, estilos em `components.css` e testes. Dois ajustes de tokens e quatro tokens novos entram junto |
+| Base para componentes React | Pronto, mesclado no [PR #11](https://github.com/felipe-sant/ui-kit/pull/11) ([issue #8](https://github.com/felipe-sant/ui-kit/issues/8)): React 19 como dependência de pares, build, dois arquivos de estilo, prefixo `uk-` e testes de componente com acessibilidade |
+| Pacote publicável | Quase. Tem lista de arquivos, proteção contra publicação acidental ([issue #4](https://github.com/felipe-sant/ui-kit/issues/4)), build e os componentes (mesclados na #9); falta, entre outras coisas, remover o `private`. Ver as decisões ainda abertas em Entrega: escopo `@felipe-sant` no npm, processo de versão e confirmação da licença |
 
 Ver [Desenvolvimento](Desenvolvimento) para como trabalhar no repositório.
 
@@ -32,10 +32,10 @@ Ver [Desenvolvimento](Desenvolvimento) para como trabalhar no repositório.
 | Prefixo das classes | `uk-` | #8 |
 | Ferramenta de build, formato e tipos | Vite em modo biblioteca, só ESM, tipos gerados pelo `tsc` com reescrita das extensões `.ts` | #8 |
 | Acessibilidade em componentes | axe com jsdom e Testing Library. Não confere contraste nem tamanho de alvo, porque o jsdom não faz layout | #8 |
-| Entrada do pacote | `main`, `types` e `exports` apontam para a biblioteca gerada. A entrada pública (vazia na #8) passa a exportar os 8 componentes e os tipos `IconName` e `IconSize`, na #9 em revisão | #8, #9 |
-| Movimento reduzido | Duas vias: o atributo `data-motion="reduced"` na raiz, que manda, ou, sem o atributo, a preferência do sistema. Mesmo modelo do tema | #9 (em revisão) |
-| `AvailabilityBadge` | Vira `Badge`, com os tons `success`, `warning` e `danger` | #9 (em revisão) |
-| Ícones de marca | `github` e `linkedin` ficam fora do kit (23 ícones) | #9 (em revisão) |
+| Entrada do pacote | `main`, `types` e `exports` apontam para a biblioteca gerada. A entrada pública (vazia na #8) passa a exportar os 8 componentes e os tipos `IconName` e `IconSize` (mesclado na #9) | #8, #9 |
+| Movimento reduzido | Duas vias: o atributo `data-motion="reduced"` na raiz, que manda, ou, sem o atributo, a preferência do sistema. Mesmo modelo do tema | #9 |
+| `AvailabilityBadge` | Vira `Badge`, com os tons `success`, `warning` e `danger` | #9 |
+| Ícones de marca | `github` e `linkedin` ficam fora do kit (23 ícones) | #9 |
 | Peso das dependências | `node_modules` de cerca de 61 MB para cerca de 149 MB | #8 |
 
 ## Decisões abertas
@@ -60,8 +60,8 @@ As marcadas como resolvidas foram fechadas pela issue #4 ou pela #8. As demais a
 - **Como o CSS chega ao consumidor (resolvido, #8).** Um arquivo CSS importado à parte para os tokens e outro para os componentes.
 - **Prefixo das classes (resolvido, #8).** `uk-`.
 - **Nome do namespace e das exportações.** O design system usa `Portfolio`.
-- **`AvailabilityBadge` (resolvido, #9 em revisão).** Virou `Badge` com tons.
-- **Quais componentes entram na primeira versão (resolvido, #9 em revisão).** Os 8 do design system. O que mais pode entrar está em [Componentes que faltam](Componentes-que-faltam).
+- **`AvailabilityBadge` (resolvido, #9).** Virou `Badge` com tons.
+- **Quais componentes entram na primeira versão (resolvido, #9).** Os 8 do design system. O que mais pode entrar está em [Componentes que faltam](Componentes-que-faltam).
 - **A regra de acessibilidade nos componentes (resolvido, #8).** O axe com jsdom cobre a estrutura e os nomes acessíveis, mas não contraste nem tamanho de alvo. Isso fica com a revisão visual até haver navegador real.
 
 ### Entrega
@@ -85,8 +85,8 @@ Só como ponto de partida para conversar:
 2. ~~Tokens: fonte de verdade e geração do CSS.~~ (mesclado)
 3. ~~Catálogo visual dos tokens.~~ (mesclado)
 4. ~~Preparar o pacote (issue #4): lista de arquivos, `private`, Node mínimo.~~ (pronto)
-5. **Preparar o kit para componentes React (issue #8):** React 19, build, estilos, prefixo `uk-` e testes. (em revisão)
-6. **Portar os 8 componentes (issue #9)**, com testes primeiro e acessibilidade verificada. (em revisão)
+5. **Preparar o kit para componentes React (issue #8):** React 19, build, estilos, prefixo `uk-` e testes. (mesclado)
+6. **Portar os 8 componentes (issue #9)**, com testes primeiro e acessibilidade verificada. (mesclado)
 7. **Publicar** uma versão `0.x`: remover `private` e rever a lista de arquivos.
 8. **Migrar o portfólio** para o pacote e remover a cópia local.
 9. **Componentes novos**, só quando houver o primeiro uso real.

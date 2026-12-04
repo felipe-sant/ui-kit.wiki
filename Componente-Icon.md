@@ -7,13 +7,13 @@
 | Propriedade | Tipo | Observação |
 | --- | --- | --- |
 | `name` | `IconName` | Obrigatória. Um nome fora da lista não passa na checagem de tipos |
-| `size` | `IconSize` | Em pixels, de 12 a 20 (só esses inteiros passam na checagem de tipos). Sem ele, vale 16 |
+| `size` | `IconSize` | Em pixels, de 12 a 24 (só esses inteiros passam na checagem de tipos). Sem ele, vale 16 |
 
 ## Nomes disponíveis
 
 `search`, `close`, `chevronLeft`, `chevronRight`, `chevronDown`, `download`, `menu`, `moon`, `sun`, `spinner`, `pin`, `check`, `alert`, `mail`, `file`, `zoomIn`, `star`, `motion`, `settings`, `copy`, `arrowRight`, `arrowLeft`, `filter`.
 
-São **23 ícones**. Do inventário do portfólio (25) ficam de fora `github` e `linkedin`, que são marcas e não ícones de interface. O kit também exporta os tipos `IconName` e `IconSize`.
+São **23 ícones**, conferidos contra os do portfólio (mesmo desenho e mesmo traço) e mostrados em grade no catálogo. Do inventário do portfólio (25) ficam de fora `github` e `linkedin`, que são marcas e ficam no portfólio. O kit também exporta os tipos `IconName` e `IconSize`.
 
 ## Exemplo
 

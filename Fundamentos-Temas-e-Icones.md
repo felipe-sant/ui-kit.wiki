@@ -75,15 +75,15 @@ SVG inline, traçado no vocabulário do **Lucide**.
 | `stroke` | `currentColor` |
 | Extremidades | Arredondadas |
 | Traço | 2 |
-| Tamanho | 12 a 20px |
+| Tamanho | 12 a 24px |
 
 - O ícone **herda a cor do texto** (`currentColor`).
 - É **decorativo** (`aria-hidden`). Quando for o único conteúdo de um controle, o controle precisa de nome acessível (`IconButton` exige `label`).
 - Setas dentro de texto são **caracteres** (`→ ← ↗ ↓ ▾`), não ícones.
 - Sem emoji.
 
-### Nomes disponíveis no kit (14)
+### Nomes disponíveis no kit (23)
 
-`search`, `close`, `chevronDown`, `download`, `menu`, `moon`, `sun`, `arrowLeft`, `arrowRight`, `alert`, `spinner`, `mail`, `filter`, `copy`.
+`search`, `close`, `chevronLeft`, `chevronRight`, `chevronDown`, `download`, `menu`, `moon`, `sun`, `spinner`, `pin`, `check`, `alert`, `mail`, `file`, `zoomIn`, `star`, `motion`, `settings`, `copy`, `arrowRight`, `arrowLeft`, `filter`.
 
-O portfólio tem **25**. Os 11 que faltam estão em [Componentes que faltam](Componentes-que-faltam).
+O portfólio tem **25**. Os 2 que ficam de fora, `github` e `linkedin`, são marcas e ficam no portfólio (ver [Componentes que faltam](Componentes-que-faltam)).

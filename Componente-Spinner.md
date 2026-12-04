@@ -6,7 +6,7 @@ Arco giratório para ação em curso, dentro de um botão ou ao lado de um texto
 
 | Propriedade | Tipo | Observação |
 | --- | --- | --- |
-| `size` | `IconSize` | Em pixels, de 12 a 20. Sem ele, vale 14 |
+| `size` | `IconSize` | Em pixels, de 12 a 24. Sem ele, vale 14 |
 | `label` | `string` | Opcional. Com ele o spinner vira `role="status"` e anuncia o texto |
 
 ## Exemplo

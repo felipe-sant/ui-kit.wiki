@@ -8,7 +8,7 @@ Inconsistências encontradas ao ler o design system. Os itens marcados como reso
 
 Efeito: no claro, o texto secundário não se distingue do corrido pela cor. O README do design system diz que `text-weak` foi **escurecido para passar contraste**, o que pode explicar o valor, mas então o papel deixa de existir no tema claro.
 
-Resolvido na [issue #9](https://github.com/felipe-sant/ui-kit/issues/9): `text-weak` no tema claro passou a `#565250`, um degrau abaixo de `text-body`. A decisão é do usuário e a alteração está na branch da #9, em revisão. Até o pull request ser mesclado, o valor que vale na `main` continua `#4a4643`.
+Resolvido na [issue #9](https://github.com/felipe-sant/ui-kit/issues/9): `text-weak` no tema claro passou a `#565250`, um degrau abaixo de `text-body`. A decisão é do usuário e a alteração já está na `main` (pull request #12).
 
 ## 2. Borda sutil e borda forte iguais no tema escuro (resolvido)
 
@@ -18,7 +18,7 @@ Efeito: no escuro o botão secundário (`border-strong`) tinha a mesma borda de 
 
 Desde a [issue #24](https://github.com/felipe-sant/ui-kit/issues/24), o botão secundário usa `border-control` (3:1 sobre o fundo da página nos dois temas), e `border-strong` ficou como borda decorativa.
 
-Resolvido na [issue #9](https://github.com/felipe-sant/ui-kit/issues/9): `border-strong` no escuro passou a `#69655f`, com 3:1 sobre o fundo da página. A alteração está na branch da #9, em revisão; até o merge, a `main` mantém `#3a3a38`.
+Resolvido na [issue #9](https://github.com/felipe-sant/ui-kit/issues/9): `border-strong` no escuro passou a `#69655f`, com 3:1 sobre o fundo da página. A alteração já está na `main` (pull request #12).
 
 ## 3. Tokens de movimento não estão no arquivo de tokens
 
@@ -54,7 +54,7 @@ Hoje o design system vive num artefato do claude.ai. Esta wiki é a primeira có
 
 ## 11. O catálogo confirma os itens 1 e 2 (resolvido)
 
-No [catálogo visual](Desenvolvimento), as amostras de `text-body` e `text-weak` apareciam idênticas no tema claro, e as de `border-subtle` e `border-strong` no escuro. Os itens 1 e 2 foram resolvidos com os valores aprovados na issue #9, então o catálogo passa a mostrá-los diferentes quando a #9 for mesclada.
+No [catálogo visual](Desenvolvimento), as amostras de `text-body` e `text-weak` apareciam idênticas no tema claro, e as de `border-subtle` e `border-strong` no escuro. Os itens 1 e 2 foram resolvidos com os valores aprovados na issue #9, então o catálogo passou a mostrá-los diferentes com a #9 mesclada.
 
 ## 12. Contraste do botão pressionado no catálogo
 

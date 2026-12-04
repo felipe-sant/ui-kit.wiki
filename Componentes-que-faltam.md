@@ -92,7 +92,7 @@ Formam um conjunto coeso para renderizar documentos. Podem virar um **pacote sep
 
 ## Ícones que faltam
 
-O portfólio tem 25 ícones e o kit 23. Faltam **2**: `github` e `linkedin`. São marcas, e não ícones de interface. Vale decidir se entram no kit ou ficam com o consumidor.
+Nenhum. O kit tem os 23 ícones de interface do portfólio, conferidos um a um (mesmo desenho e mesmo traço, na [issue #14](https://github.com/felipe-sant/ui-kit/issues/14)). Os outros 2 do inventário do portfólio, `github` e `linkedin`, são marcas e **ficam no portfólio**, por decisão já tomada.
 
 ## Componentes que nenhum dos dois tem
 

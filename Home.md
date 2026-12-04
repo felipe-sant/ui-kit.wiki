@@ -37,8 +37,8 @@ Esta wiki tem dois propósitos:
 - **Forma:** um único raio (0.3rem). Linha, não sombra.
 - **Temas:** claro e escuro, definidos por papéis, não por hex.
 - **Acessibilidade:** WCAG 2.2 AA, foco visível, alvo mínimo de 44px.
-- **Código:** os tokens já são gerados em CSS e há um catálogo visual (pull requests em revisão). Ver [Desenvolvimento](Desenvolvimento).
-- **Componentes (v1.0.0):** Button, IconButton, Icon, Chip, Badge, Spinner, Skeleton, TextField (no kit, em revisão na issue #9).
+- **Código:** os tokens já são gerados em CSS e há um catálogo visual (mesclados na `main`). Ver [Desenvolvimento](Desenvolvimento).
+- **Componentes (v1.0.0):** Button, IconButton, Icon, Chip, Badge, Spinner, Skeleton, TextField (no kit, mesclados na `main` pelo pull request #12 da issue #9).
 
 ## Origem e limites
 
