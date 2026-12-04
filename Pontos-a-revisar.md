@@ -14,7 +14,9 @@ Resolvido na [issue #9](https://github.com/felipe-sant/ui-kit/issues/9): `text-w
 
 `border-subtle` e `border-strong` valem `#3a3a38` no tema escuro. No claro são `#dad5cc` e `#c4beb4`.
 
-Efeito: no escuro o botão secundário (`border-strong`) tem a mesma borda de um divisor (`border-subtle`). O papel "controle secundário" some.
+Efeito: no escuro o botão secundário (`border-strong`) tinha a mesma borda de um divisor (`border-subtle`). O papel "controle secundário" some.
+
+Desde a [issue #24](https://github.com/felipe-sant/ui-kit/issues/24), o botão secundário usa `border-control` (3:1 sobre o fundo da página nos dois temas), e `border-strong` ficou como borda decorativa.
 
 Resolvido na [issue #9](https://github.com/felipe-sant/ui-kit/issues/9): `border-strong` no escuro passou a `#69655f`, com 3:1 sobre o fundo da página. A alteração está na branch da #9, em revisão; até o merge, a `main` mantém `#3a3a38`.
 

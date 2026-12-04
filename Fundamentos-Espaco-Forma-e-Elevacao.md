@@ -38,7 +38,7 @@ O sistema separa camadas com **borda**, não com sombra.
 | Situação | Tratamento |
 | --- | --- |
 | Repouso | 1px em `border-subtle` |
-| Controle secundário | 1px em `border-strong` |
+| Controle secundário | 1px em `border-control` |
 | Campo de texto | 1px em `border-control` |
 | Ativo ou selecionado | 2px em `brand-variant` |
 | Não é conteúdo real | Tracejado |

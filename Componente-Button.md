@@ -5,7 +5,7 @@ Botão de ação.
 ## Quando usar
 
 - `primary` (degradê âmbar, texto `brand-ink`): a ação principal da tela. **Uma por bloco.**
-- `secondary` (borda `border-strong`): as demais ações.
+- `secondary` (borda `border-control`): as demais ações.
 - `ghost`: ação de baixa ênfase.
 
 ## Quando não usar
@@ -51,7 +51,7 @@ Valores padrão: `variant` `"primary"`, `size` `"md"`, `loading` e `fullWidth` f
 ## Estados
 
 - **Hover (primário):** troca para um degradê vertical (180 graus) próprio, feito dos tokens `brand-hover-start` e `brand-hover-end`, com o texto em `brand-ink`. Não usa mais filtro de brilho.
-- **Hover (secundário):** fundo `bg-raised`, borda `border-control`, texto `text-strong`.
+- **Hover (secundário):** fundo `bg-raised` e texto `text-strong`. A borda não muda: é `border-control` no repouso e no hover.
 - **Clique:** `scale(0.97)`. Com movimento reduzido, não encolhe e as transições saem (ver [Movimento e estados](Fundamentos-Movimento-e-Estados)).
 - **Foco:** contorno de 2px em `focus-ring`.
 - **Carregando:** o spinner ocupa o lugar do ícone (ou a posição dele, se não houver ícone), com `aria-busy` e `aria-disabled`. Cliques são ignorados e o botão continua recebendo foco. O cursor é `progress`.

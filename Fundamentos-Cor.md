@@ -27,8 +27,8 @@ Todos os valores vêm do arquivo de tokens do design system (versão 1.0.0). Os 
 | Token | Claro | Escuro | Uso |
 | --- | --- | --- | --- |
 | `border-subtle` | `#dad5cc` | `#3a3a38` | Borda em repouso e divisor. Nunca em controle de formulário |
-| `border-strong` | `#c4beb4` | `#69655f` | Botão secundário. No escuro tem 3:1 sobre `bg-page` e já se distingue de `border-subtle` |
-| `border-control` | `#7c7770` | `#6e6a64` | Campo de texto. Tem 3:1 sobre `bg-page` (WCAG 1.4.11) |
+| `border-strong` | `#c4beb4` | `#69655f` | Borda decorativa, que não serve para marcar o limite de controles. No escuro já se distingue de `border-subtle` |
+| `border-control` | `#7c7770` | `#6e6a64` | Borda dos controles: campo de texto e botão secundário. Tem 3:1 sobre `bg-page` (WCAG 1.4.11) |
 
 ### Texto
 

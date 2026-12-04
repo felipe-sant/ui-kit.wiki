@@ -32,7 +32,7 @@ O atributo é contrato do kit. Quando o movimento é reduzido, o giro do `Spinne
 | Foco | `:focus-visible`: contorno de 2px em `focus-ring`, afastamento de 2px. Vale para todo controle |
 | Hover em card | `translateY(-3px)` |
 | Hover em botão primário | Troca para o degradê vertical de `brand-hover-start` a `brand-hover-end`, com texto em `brand-ink` |
-| Hover em botão secundário | Fundo `bg-raised`, borda `border-control` e texto `text-strong` |
+| Hover em botão secundário | Fundo `bg-raised` e texto `text-strong`; a borda segue em `border-control`, igual ao repouso |
 | Hover em `IconButton` | Fundo `bg-highlight` |
 | Clique | `scale(0.97)` |
 | Desabilitado | `opacity: 0.5`, **sem trocar a cor** |
