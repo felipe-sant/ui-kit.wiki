@@ -28,3 +28,7 @@ Um tom fora dos três, ou um `Badge` sem `label`, não passa na checagem de tipo
 ## Acessibilidade
 
 O selo **sempre** leva um texto escrito. O ponto sozinho não comunica nada para quem não distingue cor, e por isso é `aria-hidden`.
+
+### Alto contraste
+
+No modo de alto contraste do sistema, o ponto usa a cor do sistema (`CanvasText`) e continua visível nas três variações. No alto contraste os pontos são iguais; o texto diferencia.

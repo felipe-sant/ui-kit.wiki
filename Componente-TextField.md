@@ -40,6 +40,7 @@ Campo de texto com rótulo, dica e mensagem de erro.
 - Borda de 1px em **`border-control`**, nunca `border-subtle` (precisa de 3:1 de contraste).
 - Fundo `bg-page`, texto `text-strong`, altura mínima `hit-min`.
 - Erro: borda e mensagem em `danger-ink`, com ícone.
+- Erro no alto contraste: a borda passa a 2px (`border-width-active`) na cor de destaque do sistema (`Highlight`). O espaço interno diminui na mesma medida, então o campo não muda de tamanho nem o texto pula quando o erro aparece ou some.
 - Desabilitado: opacidade 0.5.
 
 ## Acessibilidade

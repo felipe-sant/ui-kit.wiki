@@ -35,6 +35,10 @@ Sucesso, aviso e erro sempre vêm com palavra ou ícone. O erro de campo tem íc
 | `TextField` | Erro com `role="alert"` e `aria-invalid`. O asterisco de obrigatório é CSS e fica fora do nome acessível |
 | `Badge` | Sempre com texto escrito; o ponto é `aria-hidden` |
 
+## Alto contraste
+
+No modo de alto contraste do sistema (`forced-colors`), o navegador troca as cores da página pelas do sistema. O kit trata dois casos: o ponto do `Badge`, que usa `CanvasText` e fica igual nas três variações (o texto diferencia), e a borda de erro do `TextField`, que fica com 2px na cor `Highlight`, com o espaço interno compensado. Os outros componentes e estados ainda não foram tratados nesse modo. A verificação visual desse modo é manual.
+
 ## Movimento
 
 Respeitar `prefers-reduced-motion`, ou o atributo `data-motion="reduced"` na raiz da página, que manda. O giro do spinner e o brilho do skeleton param, e botões perdem as transições e o encolher ao clicar.
