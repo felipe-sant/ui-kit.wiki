@@ -9,7 +9,7 @@ Objetivo: publicar `@felipe-sant/ui-kit` no npm, com tokens e componentes reutil
 | Tokens em arquivo único e geração do CSS | Pronto, mesclado no [PR #5](https://github.com/felipe-sant/ui-kit/pull/5) |
 | Catálogo visual dos tokens | Pronto, mesclado no [PR #6](https://github.com/felipe-sant/ui-kit/pull/6) |
 | Componentes (os 8 do design system) | Pronto, mesclado no [PR #12](https://github.com/felipe-sant/ui-kit/pull/12) ([issue #9](https://github.com/felipe-sant/ui-kit/issues/9)): `Badge` (no lugar do `AvailabilityBadge`), `Button`, `Chip`, `Icon`, `IconButton`, `Skeleton`, `Spinner` e `TextField`, com 23 ícones, estilos em `components.css` e testes. Dois ajustes de tokens e quatro tokens novos entram junto |
-| Base para componentes React | Pronto, mesclado no [PR #11](https://github.com/felipe-sant/ui-kit/pull/11) ([issue #8](https://github.com/felipe-sant/ui-kit/issues/8)): React 19 como dependência de pares, build, dois arquivos de estilo, prefixo `uk-` e testes de componente com acessibilidade |
+| Base para componentes React | Pronto, mesclado no [PR #11](https://github.com/felipe-sant/ui-kit/pull/11) ([issue #8](https://github.com/felipe-sant/ui-kit/issues/8)): React 19 como dependência de pares, build, dois arquivos de estilo (depois ficaram quatro, na [issue #13](https://github.com/felipe-sant/ui-kit/issues/13)), prefixo `uk-` e testes de componente com acessibilidade |
 | Pacote publicável | Quase. Tem lista de arquivos, proteção contra publicação acidental ([issue #4](https://github.com/felipe-sant/ui-kit/issues/4)), build e os componentes (mesclados na #9); falta, entre outras coisas, remover o `private`. Ver as decisões ainda abertas em Entrega: escopo `@felipe-sant` no npm, processo de versão e confirmação da licença |
 
 Ver [Desenvolvimento](Desenvolvimento) para como trabalhar no repositório.
@@ -28,7 +28,7 @@ Ver [Desenvolvimento](Desenvolvimento) para como trabalhar no repositório.
 | Acessibilidade nos testes de página | axe-core com jsdom, aceito apesar da dependência nova | #6 |
 | Fontes no repositório | Os `woff2` e as licenças ficam em `fonts/` | #6 |
 | React como dependência | `react` e `react-dom` em `peerDependencies`, faixa `^19`, e nunca dentro do que o pacote entrega | #8 |
-| Como o CSS chega ao consumidor | Dois arquivos importados à parte, `tokens.css` e `components.css`. Sem CSS Modules nem estilo embutido | #8 |
+| Como o CSS chega ao consumidor | Dois arquivos importados à parte, `tokens.css` e `components.css`. Sem CSS Modules nem estilo embutido. Depois ficaram quatro arquivos: `fonts.css` e `base.css` (opcional) entraram na #13 | #8, #13 |
 | Prefixo das classes | `uk-` | #8 |
 | Ferramenta de build, formato e tipos | Vite em modo biblioteca, só ESM, tipos gerados pelo `tsc` com reescrita das extensões `.ts` | #8 |
 | Acessibilidade em componentes | axe com jsdom e Testing Library. Não confere contraste nem tamanho de alvo, porque o jsdom não faz layout | #8 |
@@ -57,7 +57,7 @@ As marcadas como resolvidas foram fechadas pela issue #4 ou pela #8. As demais a
 ### Componentes
 
 - **React como dependência (resolvido, #8).** `peerDependencies` com `^19`.
-- **Como o CSS chega ao consumidor (resolvido, #8).** Um arquivo CSS importado à parte para os tokens e outro para os componentes.
+- **Como o CSS chega ao consumidor (resolvido, #8).** Um arquivo CSS importado à parte para os tokens e outro para os componentes. Depois ficou em quatro arquivos, com `fonts.css` e `base.css` (opcional), na [issue #13](https://github.com/felipe-sant/ui-kit/issues/13).
 - **Prefixo das classes (resolvido, #8).** `uk-`.
 - **Nome do namespace e das exportações.** O design system usa `Portfolio`.
 - **`AvailabilityBadge` (resolvido, #9).** Virou `Badge` com tons.

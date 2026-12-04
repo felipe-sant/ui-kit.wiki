@@ -15,7 +15,7 @@ Como o repositório está organizado e como trabalhar nele.
 | --- | --- |
 | `npm test` | Roda todos os testes automáticos |
 | `npm run typecheck` | Confere os tipos com o TypeScript |
-| `npm run build` | Gera a biblioteca, os tipos e os dois arquivos de estilo em `dist/` |
+| `npm run build` | Gera a biblioteca, os tipos e os quatro arquivos de estilo em `dist/` (`tokens.css`, `fonts.css`, `base.css` e `components.css`) |
 | `npm run build:tokens` | Gera só `dist/tokens.css` a partir de `tokens/tokens.json` |
 | `npm run catalog` | Gera a página de catálogo em `dist/catalog/` |
 
@@ -29,7 +29,7 @@ A pasta `dist/` é gerada e fica fora do git. O `build` não apaga o que outros 
 | `src/tokens/` | Gerador do CSS dos tokens e os tipos dele |
 | `src/catalog/` | Gerador da página de catálogo, o script de tema e o CSS da página |
 | `src/build/` | Configuração do build da biblioteca e geração dos tipos |
-| `src/styles/` | O `components.css` e a checagem do prefixo `uk-` |
+| `src/styles/` | O `components.css`, o `base.css` e a checagem do prefixo `uk-` |
 | `src/testing/` | Apoio aos testes de componente: o componente de exemplo, o `runAxe` (verificação de acessibilidade) e a configuração do Vitest. Nada disso é publicado |
 | `scripts/` | Os comandos (`build`, `build:tokens` e `catalog`) |
 | `fonts/` | Os arquivos `woff2` das fontes e as licenças OFL |
@@ -164,6 +164,7 @@ Antes de adicionar qualquer dependência, o projeto exige conferir se está mant
 - Identificadores em inglês.
 - Commits no padrão `Tipo :ícone: [#issue] descrição`, em português e no imperativo.
 - Teste primeiro, e a suíte inteira passando antes de cada commit.
+- Cada lote de componentes atualiza as páginas da wiki correspondentes antes de ser dado como concluído.
 
 ## O que o pacote publica
 
