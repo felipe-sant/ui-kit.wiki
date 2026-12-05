@@ -1,0 +1,99 @@
+# Módulo de Markdown
+
+Módulo opcional que mostra texto em Markdown com tabelas, títulos com âncora e blocos de código com realce. Ele vem em uma entrada separada do pacote: quem usa o kit só para botões e campos **não instala nem carrega** as bibliotecas de Markdown, e o `dist/index.js` do kit não cita nada do módulo.
+
+## Instalação
+
+As cinco bibliotecas são dependências opcionais do kit. Quem quer o módulo as instala por conta própria:
+
+```bash
+npm install react-markdown remark-gfm rehype-slug rehype-autolink-headings rehype-highlight
+```
+
+Sem elas, o resto do kit funciona normalmente. Só a entrada `@felipe-sant/ui-kit/markdown` precisa delas.
+
+## Importação
+
+```tsx
+import { Markdown } from "@felipe-sant/ui-kit/markdown"
+import "@felipe-sant/ui-kit/markdown.css"
+```
+
+O arquivo `markdown.css` é separado do `components.css`, para o módulo continuar opcional. Ele usa só os tokens do kit, então o tema claro e o escuro valem sem nenhuma regra própria.
+
+## Propriedades
+
+| Propriedade | Tipo | Observação |
+| --- | --- | --- |
+| `content` | `string` | Obrigatória. O texto em Markdown. Texto vazio mostra o documento vazio, sem erro |
+| `tableLabel` | `string` | Opcional. Rótulo lido pelo leitor de tela para cada tabela |
+| `codeLabel` | `string` | Opcional. Rótulo lido pelo leitor de tela para cada bloco de código |
+
+Esta entrega não aceita plugins nem componentes de fora, porque isso permitiria contornar a lista de endereços permitidos.
+
+## Exemplo
+
+```tsx
+<Markdown
+    content={"# Como instalar\n\n| Nome | Idade |\n| --- | --- |\n| Ana | 30 |"}
+    tableLabel="Tabela de pessoas"
+    codeLabel="Exemplo de código"
+/>
+```
+
+## Endereços aceitos
+
+| | Links | Imagens |
+| --- | :---: | :---: |
+| `http` e `https` | sim | sim |
+| `mailto` | sim | não |
+| Endereço relativo (`./guia`, `../a`, `guia.md`, `/docs/a`) | sim | sim |
+| Âncora da própria página (`#instalacao`) | sim | não se aplica |
+| Qualquer outro formato (`javascript:`, `data:`, `vbscript:`, `ftp:`) | não | não |
+| Endereço de outro site sem protocolo (`//host/x`) | não | não |
+| Endereço vazio | não | não |
+
+O que acontece com o endereço descartado:
+
+- O **link** vira texto comum, sem levar a lugar nenhum.
+- A **imagem** não aparece.
+
+A conferência não diferencia maiúsculas de minúsculas, ignora espaços e caracteres invisíveis no começo e vale também para o que vem escrito com códigos de caractere do Markdown (como `&#106;avascript:`).
+
+HTML escrito no meio do texto **não é mostrado**: ele some, em vez de virar elemento na tela.
+
+## Tabelas
+
+Tabelas no formato do GitHub, com cabeçalho e alinhamento de colunas (`:---`, `:---:`, `---:`). Cada tabela fica dentro de um contêiner que rola de lado quando é mais larga que o documento, então a página nunca ganha rolagem lateral, no celular também. O cabeçalho usa o fundo `bg-raised` e peso 600; as linhas e células usam a borda `border-subtle`.
+
+## Títulos com âncora
+
+Cada título ganha uma âncora criada a partir do texto, como no GitHub: "Como instalar" vira `#como-instalar`, e os acentos são mantidos. Títulos com o mesmo texto ganham âncoras diferentes (`#uso` e `#uso-1`). O próprio título é o link, sem ícone, na cor `text-strong`. O sublinhado aparece só no hover e no foco do teclado.
+
+## Blocos de código
+
+Bloco com a linguagem informada (por exemplo, ` ```ts `) aparece com realce de cores, usando o conjunto comum de linguagens do highlight.js. Bloco sem linguagem, ou com linguagem que o módulo não conhece, aparece como texto simples dentro do bloco, sem erro.
+
+As cores do realce usam os tokens `code-*`, definidos nos dois temas:
+
+| Parte do código | Token | Estilo |
+| --- | --- | --- |
+| Texto, pontuação, operadores e variáveis | `code-text` | normal |
+| Comentário | `code-comment` | itálico |
+| Palavra-chave e literal | `code-keyword` | negrito |
+| Texto entre aspas | `code-string` | normal |
+| Número e símbolo | `code-number` | normal |
+| Função e título | `code-function` | normal |
+| Tipo, classe e atributo | `code-type` | normal |
+
+O bloco usa `code-bg` e a borda `border-subtle`. No celular, o código usa `font-size-caption` e rola de lado dentro do próprio bloco, sem quebrar linha.
+
+## Acessibilidade
+
+- A tabela e o bloco de código rolam de lado, então ambos recebem foco pelo teclado (`tabindex="0"`) e mostram o anel de foco do kit.
+- Com `tableLabel` ou `codeLabel`, o contêiner da tabela ou o bloco vira uma região (`role="region"`) com esse rótulo. Sem a propriedade, não há rótulo nem texto padrão.
+- No modo de alto contraste do sistema, a tabela e o bloco de código ficam com borda de 1px na cor `CanvasText`.
+
+## Dependências opcionais
+
+Resultado do roteiro de dependência nova (conferido em 2026-12-05): as cinco bibliotecas são mantidas, sem avisos de segurança abertos, compatíveis com React 19, TypeScript 7 e Vite 8, e entram só como dependências opcionais (`peerDependencies` com `optional`), nunca obrigatórias. O detalhe, com o peso do realce, está na especificação da tarefa. Se este resumo divergir dela, a especificação prevalece.

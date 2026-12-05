@@ -86,9 +86,9 @@ Conhecem o domínio e **não** devem entrar no kit. Ficam no site, consumindo o 
 
 ## Markdown
 
-`MarkdownDocument`, `MarkdownCodeBlock`, `MarkdownInlineCode`, `MarkdownLink`, `MarkdownTable`, `MarkdownTableHeaderCell`, `MarkdownTaskCheckbox`, `MarkdownToken`, `TextDocument`.
+Entregue como **módulo opcional** em uma entrada separada do pacote, com as bibliotecas de Markdown como dependências opcionais de quem usa o módulo, para não pesar no kit base. Ver [Módulo de Markdown](Modulo-Markdown).
 
-Formam um conjunto coeso para renderizar documentos. Podem virar um **pacote separado** (ou módulo opcional), porque trazem dependências próprias (renderizador de markdown e realce de código). Não devem pesar no kit base.
+Do conjunto do portfólio (`MarkdownDocument`, `MarkdownCodeBlock`, `MarkdownInlineCode`, `MarkdownLink`, `MarkdownTable`, `MarkdownTableHeaderCell`, `MarkdownTaskCheckbox`, `MarkdownToken`, `TextDocument`), o módulo entrega um único componente, `Markdown`, com tabelas, títulos com âncora e blocos de código com realce. Ficam no portfólio, até alguém pedir: rebaixar o nível dos títulos, numerar tabelas e blocos de código, a caixa de tarefa personalizada e o bloqueio de imagens.
 
 ## Ícones que faltam
 
