@@ -79,20 +79,24 @@ As cores do realce usam os tokens `code-*`, definidos nos dois temas:
 | Parte do código | Token | Estilo |
 | --- | --- | --- |
 | Texto, pontuação, operadores e variáveis | `code-text` | normal |
-| Comentário | `code-comment` | itálico |
+| Comentário e `meta` | `code-comment` | itálico |
 | Palavra-chave e literal | `code-keyword` | negrito |
-| Texto entre aspas | `code-string` | normal |
-| Número e símbolo | `code-number` | normal |
-| Função e título | `code-function` | normal |
+| Tipo embutido (`built_in`, como `number` e `string` em TypeScript) | `code-keyword` | normal |
+| Texto entre aspas, expressão regular e `meta-string` | `code-string` | normal |
+| Número, símbolo e marcador de lista | `code-number` | normal |
+| Função, título e seção | `code-function` | normal |
 | Tipo, classe e atributo | `code-type` | normal |
+| Parâmetros de função | `code-text` | normal |
 
-O bloco usa `code-bg` e a borda `border-subtle`. No celular, o código usa `font-size-caption` e rola de lado dentro do próprio bloco, sem quebrar linha.
+O bloco usa `code-bg` e a borda `border-subtle`. No celular (largura de até 40rem), o código usa `font-size-caption` e rola de lado dentro do próprio bloco, sem quebrar linha.
+
+Ponto de corte padrão: **40rem** é o ponto de corte do celular neste kit. Os próximos componentes que mudarem de layout no celular devem usar o mesmo valor, porque ainda não existe token de ponto de corte.
 
 ## Acessibilidade
 
 - A tabela e o bloco de código rolam de lado, então ambos recebem foco pelo teclado (`tabindex="0"`) e mostram o anel de foco do kit.
 - Com `tableLabel` ou `codeLabel`, o contêiner da tabela ou o bloco vira uma região (`role="region"`) com esse rótulo. Sem a propriedade, não há rótulo nem texto padrão.
-- No modo de alto contraste do sistema, a tabela e o bloco de código ficam com borda de 1px na cor `CanvasText`.
+- No modo de alto contraste do sistema, as células da tabela e o bloco de código ficam com a borda do kit na cor `CanvasText`. O contêiner da tabela não ganha borda própria, para não aparecer borda dupla.
 
 ## Dependências opcionais
 
