@@ -74,6 +74,8 @@ O kit **não suporta notas de rodapé**: `[^1]` e `[^1]: nota` aparecem como tex
 
 Texto escapado de propósito no texto alternativo da imagem (`&lt;b&gt;`, `\<b>`, `x <y and z> w`) pode perder conteúdo, porque a limpeza lê o que parece marcação. Textos alternativos com mais de 2000 caracteres perdem os sinais `<` e `>` em vez de passar pela limpeza por marcação.
 
+Entrada longa e malformada (milhares de `<a ` sem fechar) pode deixar a leitura do Markdown mais lenta por causa do autolink do GFM; o conteúdo deve vir de quem edita o site, não de visitante anônimo. Se o conteúdo passar a vir de visitante anônimo, esta regra volta para revisão.
+
 ## Tabelas
 
 Tabelas no formato do GitHub, com cabeçalho e alinhamento de colunas (`:---`, `:---:`, `---:`). Cada tabela fica dentro de um contêiner que rola de lado quando é mais larga que o documento, então a página nunca ganha rolagem lateral, no celular também. O cabeçalho usa o fundo `bg-raised` e peso 600; as linhas e células usam a borda `border-subtle`.
