@@ -70,6 +70,10 @@ No texto alternativo de uma imagem (`![texto](./x.png)`), a marcação também s
 
 Limitações conhecidas do HTML no texto: dentro de `style` e `iframe`, o que vem depois de uma linha em branco pode aparecer como parágrafo; `<b>` ou `<div>` em bloco próprio podem esconder o texto de dentro; e `</script foo>` pode esconder o texto seguinte. Nada disso deixa sair código executável. Use Markdown (negrito, listas) em vez de HTML.
 
+O kit **não suporta notas de rodapé**: `[^1]` e `[^1]: nota` aparecem como texto comum, sem seção de notas. Tabelas, tachado e lista de tarefas do GitHub continuam funcionando.
+
+Texto escapado de propósito no texto alternativo da imagem (`&lt;b&gt;`, `\<b>`, `x <y and z> w`) pode perder conteúdo, porque a limpeza lê o que parece marcação. Textos alternativos com mais de 2000 caracteres perdem os sinais `<` e `>` em vez de passar pela limpeza por marcação.
+
 ## Tabelas
 
 Tabelas no formato do GitHub, com cabeçalho e alinhamento de colunas (`:---`, `:---:`, `---:`). Cada tabela fica dentro de um contêiner que rola de lado quando é mais larga que o documento, então a página nunca ganha rolagem lateral, no celular também. O cabeçalho usa o fundo `bg-raised` e peso 600; as linhas e células usam a borda `border-subtle`.
