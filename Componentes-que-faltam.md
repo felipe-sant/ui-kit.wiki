@@ -1,6 +1,6 @@
 # Componentes que faltam
 
-O design system tem **8 componentes**. O `src/components/` do portfólio tem cerca de **90 arquivos**. Esta página separa o que deveria virar parte do kit do que pertence ao site.
+O design system tem **11 componentes**. O `src/components/` do portfólio tem cerca de **90 arquivos**. Esta página separa o que deveria virar parte do kit do que pertence ao site.
 
 ## Critério
 
@@ -35,9 +35,9 @@ A lista abaixo é uma **proposta de triagem** feita só pelo nome e pela documen
 
 | Componente | O que é | Observação |
 | --- | --- | --- |
-| `Modal` | Diálogo em portal, com foco preso, fundo `inert`, trava de rolagem e tela cheia no celular | Já é genérico no portfólio. Depende do hook `useModalBehavior` |
-| `Lightbox` | Ampliação de imagem | |
-| `SettingsMenu`, `LanguageSelector` | Menus suspensos | Têm lógica de idioma; extrair só o menu |
+| `Modal` | Diálogo em portal, com foco preso, fundo `inert`, trava de rolagem e tela cheia no celular | Já no kit (issue #16), sem a tela cheia no celular |
+| `Lightbox` | Ampliação de imagem | Já no kit (issue #16), com várias imagens e navegação circular |
+| `SettingsMenu`, `LanguageSelector` | Menus suspensos | O menu já está no kit como `DropdownMenu` (issue #16); a lógica de idioma fica no portfólio |
 
 ### Estado e carregamento
 

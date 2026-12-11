@@ -22,6 +22,9 @@
 - [Spinner](Componente-Spinner)
 - [Skeleton](Componente-Skeleton)
 - [TextField](Componente-TextField)
+- [Modal](Componente-Modal)
+- [Lightbox](Componente-Lightbox)
+- [DropdownMenu](Componente-DropdownMenu)
 - [Módulo de Markdown](Modulo-Markdown)
 
 **Estudo**

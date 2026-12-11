@@ -1,6 +1,6 @@
 # Componentes
 
-Versão 1.0.0 do design system: **8 componentes**, estilizados por um CSS único sobre os tokens. Todas as classes têm o prefixo `uk-`.
+Versão 1.0.0 do design system: **11 componentes**, estilizados por um CSS único sobre os tokens. Todas as classes têm o prefixo `uk-`.
 
 | Componente | Para que serve | Página |
 | --- | --- | --- |
@@ -12,6 +12,9 @@ Versão 1.0.0 do design system: **8 componentes**, estilizados por um CSS único
 | `Spinner` | Ação em curso | [Spinner](Componente-Spinner) |
 | `Skeleton` | Conteúdo carregando | [Skeleton](Componente-Skeleton) |
 | `TextField` | Campo de texto com rótulo, dica e erro | [TextField](Componente-TextField) |
+| `Modal` | Diálogo com foco preso, Esc e clique no fundo | [Modal](Componente-Modal) |
+| `Lightbox` | Ampliação de imagens, com anterior, próxima e contador | [Lightbox](Componente-Lightbox) |
+| `DropdownMenu` | Botão que abre uma lista de ações | [DropdownMenu](Componente-DropdownMenu) |
 
 O portfólio tem cerca de 90 componentes. A lista do que ainda não está aqui, e o que é reutilizável de verdade, está em [Componentes que faltam](Componentes-que-faltam).
 
