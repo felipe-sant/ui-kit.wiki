@@ -58,11 +58,13 @@ O que acontece com o endereço descartado:
 - O **link** vira texto comum, sem levar a lugar nenhum.
 - A **imagem** não aparece.
 
+A barra codificada (`%5C` para a invertida e `%2F` para a normal) conta como a barra comum: `%5Chost` e `/%2Fhost` também são descartados. Exceção decidida pela PO: `\/host` chega do Markdown como `/host`, e é aceito como endereço relativo do próprio site.
+
 A conferência não diferencia maiúsculas de minúsculas, ignora espaços e caracteres invisíveis no começo e vale também para o que vem escrito com códigos de caractere do Markdown (como `&#106;avascript:`).
 
 HTML escrito no meio do texto **não é mostrado**: as marcações somem e o texto que estava dentro delas fica (`Antes <b>negrito</b> depois` mostra "Antes negrito depois").
 
-O conteúdo de `script`, `style`, `iframe`, `object`, `embed`, `noscript`, `template`, `textarea` e parecidos some por inteiro (`Antes <script>alert(1)</script> depois` mostra "Antes depois"). Se a marcação não fecha, some tudo dali até o fim (`antes <script>alert(1) depois` mostra só "antes").
+O conteúdo de `script`, `style`, `iframe`, `object`, `embed`, `noscript`, `template`, `textarea` e parecidos some por inteiro (`Antes <script>alert(1)</script> depois` mostra "Antes depois"). Se a marcação não fecha, some tudo dali até o fim do parágrafo (`antes <script>alert(1) depois` mostra só "antes").
 
 No texto alternativo de uma imagem (`![texto](./x.png)`), a marcação também some, junto com o conteúdo de `script`, `style` e parecidos, e os espaços são normalizados. Um `>` entre aspas dentro da abertura da marcação (`<script data-x=">">`) não a encerra.
 
@@ -98,7 +100,7 @@ As cores do realce usam os tokens `code-*`, definidos nos dois temas:
 
 O bloco usa `code-bg` e a borda `border-subtle`. No celular (largura de até 40rem), o código usa `font-size-caption` e rola de lado dentro do próprio bloco, sem quebrar linha.
 
-Ponto de corte padrão: **40rem** é o ponto de corte do celular neste kit. Os próximos componentes que mudarem de layout no celular devem usar o mesmo valor, porque ainda não existe token de ponto de corte.
+Ponto de corte padrão: **40rem** é o ponto de corte do celular neste kit. Os próximos componentes que mudarem de layout no celular devem usar o mesmo valor, porque ainda não existe token de ponto de corte. Esse padrão foi pedido pela designer (Helena), para ser registrado aqui na wiki e seguido pelos próximos componentes.
 
 ## Acessibilidade
 
