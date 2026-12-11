@@ -41,6 +41,7 @@ Nenhum texto vem do kit. Sem `label`, `items` ou `onSelect`, ou com opção sem 
 - **Escolher** uma opção (clique, Enter ou Espaço) chama `onSelect` com o `id`, fecha o menu e devolve o foco ao botão.
 - **Esc** fecha o menu e devolve o foco ao botão. Dentro de um [Modal](Componente-Modal), fecha só o menu.
 - **Tab para fora**, **clique fora** ou o foco saindo da página fecham o menu sem escolher nada. O Shift+Tab da primeira opção volta ao botão e o menu continua aberto, porque o foco ainda está dentro do conjunto.
+- **Mouse:** com o menu aberto, apertar o botão do mouse nas opções, no painel ou no botão não tira o foco do menu, para o clique escolher a opção ou fechar o menu sem fechá-lo antes. Isso foi pensado para o Safari e o Firefox do Mac, onde clicar num botão não dá foco a ele, mas **não foi verificado nesses navegadores**; só no Chrome.
 - **Rolagem:** o menu não trava a rolagem da página.
 - **Lista vazia:** abre um painel sem opções, sem tratamento especial.
 - Importar o kit não acessa a janela, e o menu fechado renderiza no servidor.
