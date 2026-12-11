@@ -53,7 +53,8 @@ Nenhum texto vem do kit. O `alt` vazio é aceito, para imagem decorativa, mas nu
 - **Índice fora da lista:** mostra a imagem válida mais próxima (a primeira ou a última).
 - **Aviso da troca:** o leitor de tela é avisado, sem interromper, com o contador e a legenda da nova imagem.
 - **Camada.** Mesmo comportamento do [Modal](Componente-Modal): foco preso e inicial no primeiro elemento focável, Esc, clique no fundo, resto da página inerte, rolagem travada, devolução do foco, empilhamento (o Esc fecha só a de cima) e abertura só depois que a página carrega no navegador.
-- **Imagem que não carrega:** sem reserva, por enquanto.
+- **Imagem que não carrega:** a ampliação não mostra reserva. Para ter um bloco de reserva, use o [FallbackImage](Componente-FallbackImage) na miniatura.
+- **Aberta sobre um diálogo:** as setas só trocam a imagem quando a ampliação é a camada de cima.
 
 ## Aparência
 

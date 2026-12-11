@@ -40,7 +40,7 @@ Nenhum texto vem do kit. Sem `label`, `items` ou `onSelect`, ou com opção sem 
 - **Setas para cima e para baixo** andam entre as opções, com volta nas pontas. **Home** e **End** vão à primeira e à última.
 - **Escolher** uma opção (clique, Enter ou Espaço) chama `onSelect` com o `id`, fecha o menu e devolve o foco ao botão.
 - **Esc** fecha o menu e devolve o foco ao botão. Dentro de um [Modal](Componente-Modal), fecha só o menu.
-- **Tab para fora** ou **clique fora** fecham o menu sem escolher nada.
+- **Tab para fora**, **clique fora** ou o foco saindo da página fecham o menu sem escolher nada. O Shift+Tab da primeira opção volta ao botão e o menu continua aberto, porque o foco ainda está dentro do conjunto.
 - **Rolagem:** o menu não trava a rolagem da página.
 - **Lista vazia:** abre um painel sem opções, sem tratamento especial.
 - Importar o kit não acessa a janela, e o menu fechado renderiza no servidor.
