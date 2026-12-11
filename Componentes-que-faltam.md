@@ -1,6 +1,6 @@
 # Componentes que faltam
 
-O design system tem **11 componentes**. O `src/components/` do portfólio tem cerca de **90 arquivos**. Esta página separa o que deveria virar parte do kit do que pertence ao site.
+O design system tem **16 componentes**. O `src/components/` do portfólio tem cerca de **90 arquivos**. Esta página separa o que deveria virar parte do kit do que pertence ao site.
 
 ## Critério
 
@@ -16,12 +16,7 @@ A lista abaixo é uma **proposta de triagem** feita só pelo nome e pela documen
 
 ### Ações e navegação
 
-| Componente | O que é | Observação |
-| --- | --- | --- |
-| `ButtonLink` | Link com aparência de botão | |
-| `ExternalButtonLink` | Link externo com aparência de botão | Avaliar fundir com `ButtonLink` |
-| `SkipLink` | Link "pular para o conteúdo" | Acessibilidade |
-| `CopyEmailButton` | Botão que copia um texto | O nome é específico; a ideia (copiar) é genérica |
+Nenhum. `ButtonLink` (que também cobre o link externo, com a propriedade `external`), `SkipLink` e `CopyButton` já estão no kit (issue #15).
 
 ### Formulário
 
@@ -52,9 +47,7 @@ A lista abaixo é uma **proposta de triagem** feita só pelo nome e pela documen
 
 | Componente | O que é |
 | --- | --- |
-| `VisuallyHidden` | Texto só para leitor de tela (no kit existe a classe `uk-visually-hidden`) |
 | `Reveal` | Entrada ao rolar |
-| `FallbackImage` | Imagem com reserva |
 | `Section` | Seção com título e contêiner |
 
 ### Tema e movimento

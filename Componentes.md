@@ -1,6 +1,6 @@
 # Componentes
 
-Versão 1.0.0 do design system: **11 componentes**, estilizados por um CSS único sobre os tokens. Todas as classes têm o prefixo `uk-`.
+Versão 1.0.0 do design system: **16 componentes**, estilizados por um CSS único sobre os tokens. Todas as classes têm o prefixo `uk-`.
 
 | Componente | Para que serve | Página |
 | --- | --- | --- |
@@ -15,6 +15,11 @@ Versão 1.0.0 do design system: **11 componentes**, estilizados por um CSS únic
 | `Modal` | Diálogo com foco preso, Esc e clique no fundo | [Modal](Componente-Modal) |
 | `Lightbox` | Ampliação de imagens, com anterior, próxima e contador | [Lightbox](Componente-Lightbox) |
 | `DropdownMenu` | Botão que abre uma lista de ações | [DropdownMenu](Componente-DropdownMenu) |
+| `VisuallyHidden` | Texto só para leitor de tela | [VisuallyHidden](Componente-VisuallyHidden) |
+| `SkipLink` | Link "pular para o conteúdo", visível só com foco | [SkipLink](Componente-SkipLink) |
+| `ButtonLink` | Link com a aparência de um botão | [ButtonLink](Componente-ButtonLink) |
+| `CopyButton` | Botão que copia um texto e mostra o resultado | [CopyButton](Componente-CopyButton) |
+| `FallbackImage` | Imagem com bloco de reserva se não carregar | [FallbackImage](Componente-FallbackImage) |
 
 O portfólio tem cerca de 90 componentes. A lista do que ainda não está aqui, e o que é reutilizável de verdade, está em [Componentes que faltam](Componentes-que-faltam).
 

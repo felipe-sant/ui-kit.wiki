@@ -25,6 +25,11 @@
 - [Modal](Componente-Modal)
 - [Lightbox](Componente-Lightbox)
 - [DropdownMenu](Componente-DropdownMenu)
+- [VisuallyHidden](Componente-VisuallyHidden)
+- [SkipLink](Componente-SkipLink)
+- [ButtonLink](Componente-ButtonLink)
+- [CopyButton](Componente-CopyButton)
+- [FallbackImage](Componente-FallbackImage)
 - [Módulo de Markdown](Modulo-Markdown)
 
 **Estudo**

@@ -82,7 +82,8 @@ Os tamanhos de texto estão em **rem**.
 - as **cores**, agrupadas por papel, com o valor nos dois temas e a descrição de uso;
 - a **tipografia**, com as fontes reais;
 - o **espaço**, o **raio** e a **sombra**;
-- os **23 ícones** do kit, em grade, com o nome de cada um e em 24 pixels.
+- os **23 ícones** do kit, em grade, com o nome de cada um e em 24 pixels;
+- uma seção de **componentes interativos** (`VisuallyHidden`, `SkipLink`, `ButtonLink`, `CopyButton` e `FallbackImage`): a página vem pronta do servidor e um script a ativa no navegador, então o botão que copia, por exemplo, responde ao clique de verdade. Há uma amostra de sucesso e uma de falha da cópia.
 
 Abra `dist/catalog/index.html` direto no navegador, sem servidor. No topo há três botões: **Automático** (segue o sistema), **Claro** e **Escuro**. A escolha fica lembrada e é aplicada logo ao abrir.
 
