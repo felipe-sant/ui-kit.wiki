@@ -72,7 +72,7 @@ Limitações conhecidas do HTML no texto: dentro de `style` e `iframe`, o que ve
 
 O kit **não suporta notas de rodapé**: `[^1]` e `[^1]: nota` aparecem como texto comum, sem seção de notas. Tabelas, tachado e lista de tarefas do GitHub continuam funcionando.
 
-Texto escapado de propósito no texto alternativo da imagem (`&lt;b&gt;`, `\<b>`, `x <y and z> w`) pode perder conteúdo, porque a limpeza lê o que parece marcação. Textos alternativos com mais de 2000 caracteres perdem os sinais `<` e `>` em vez de passar pela limpeza por marcação.
+Texto escapado de propósito no texto alternativo da imagem (`&lt;b&gt;`, `\<b>`, `x <y and z> w`) pode perder conteúdo, porque a limpeza lê o que parece marcação. Textos alternativos com mais de 2000 caracteres perdem os sinais `<` e `>` em vez de passar pela limpeza por marcação. Nesses textos longos, o conteúdo de `script` e `style` continua como texto.
 
 Entrada longa e malformada (milhares de `<a ` sem fechar) pode deixar a leitura do Markdown mais lenta por causa do autolink do GFM; o conteúdo deve vir de quem edita o site, não de visitante anônimo. Se o conteúdo passar a vir de visitante anônimo, esta regra volta para revisão.
 
