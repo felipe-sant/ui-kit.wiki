@@ -82,7 +82,7 @@ Tabelas no formato do GitHub, com cabeçalho e alinhamento de colunas (`:---`, `
 
 ## Títulos com âncora
 
-Título que já contém um link não é envolvido pela âncora, para não ter link dentro de link: ele mantém o `id`, então endereços como `#veja-docs` continuam funcionando, e o link do texto fica como está.
+Título que já contém um link não é envolvido pela âncora, para não ter link dentro de link: ele mantém o `id`, então endereços como `#veja-docs` continuam funcionando, e o link do texto fica como está. Se o link do título for descartado por ter endereço não permitido, o título perde a âncora e fica só com o `id`.
 
 Cada título ganha uma âncora criada a partir do texto, como no GitHub: "Como instalar" vira `#como-instalar`, e os acentos são mantidos. Títulos com o mesmo texto ganham âncoras diferentes (`#uso` e `#uso-1`). O próprio título é o link, sem ícone, na cor `text-strong`. O sublinhado aparece só no hover e no foco do teclado.
 
