@@ -50,7 +50,7 @@ Esta entrega não aceita plugins nem componentes de fora, porque isso permitiria
 | Endereço relativo (`./guia`, `../a`, `guia.md`, `/docs/a`) | sim | sim |
 | Âncora da própria página (`#instalacao`) | sim | não se aplica |
 | Qualquer outro formato (`javascript:`, `data:`, `vbscript:`, `ftp:`) | não | não |
-| Endereço de outro site sem protocolo (`//host/x`) | não | não |
+| Endereço de outro site sem protocolo (`//host/x`) ou que começa com barra invertida (`\host`) | não | não |
 | Endereço vazio | não | não |
 
 O que acontece com o endereço descartado:
@@ -60,7 +60,9 @@ O que acontece com o endereço descartado:
 
 A conferência não diferencia maiúsculas de minúsculas, ignora espaços e caracteres invisíveis no começo e vale também para o que vem escrito com códigos de caractere do Markdown (como `&#106;avascript:`).
 
-HTML escrito no meio do texto **não é mostrado**: ele some, em vez de virar elemento na tela.
+HTML escrito no meio do texto **não é mostrado**: as marcações somem e o texto que estava dentro delas fica (`Antes <b>negrito</b> depois` mostra "Antes negrito depois").
+
+O conteúdo de `script`, `style`, `iframe`, `object`, `embed`, `noscript`, `template`, `textarea` e parecidos some por inteiro (`Antes <script>alert(1)</script> depois` mostra "Antes depois"). Se a marcação não fecha, some tudo dali até o fim (`antes <script>alert(1) depois` mostra só "antes").
 
 ## Tabelas
 
@@ -81,12 +83,12 @@ As cores do realce usam os tokens `code-*`, definidos nos dois temas:
 | Texto, pontuação, operadores e variáveis | `code-text` | normal |
 | Comentário e `meta` | `code-comment` | itálico |
 | Palavra-chave e literal | `code-keyword` | negrito |
-| Tipo embutido (`built_in`, como `number` e `string` em TypeScript) | `code-keyword` | normal |
+| Função ou objeto global embutido (`built_in`, como `parseInt` e `print`) | `code-keyword` | normal |
 | Texto entre aspas, expressão regular e `meta-string` | `code-string` | normal |
 | Número, símbolo e marcador de lista | `code-number` | normal |
 | Função, título e seção | `code-function` | normal |
-| Tipo, classe e atributo | `code-type` | normal |
-| Parâmetros de função | `code-text` | normal |
+| Tipo, tipo primitivo (`string`, `number`), classe e atributo de HTML ou JSON | `code-type` | normal |
+| Parâmetros de função e, em JavaScript e TypeScript, parâmetros e campos de método de classe | `code-text` | normal |
 
 O bloco usa `code-bg` e a borda `border-subtle`. No celular (largura de até 40rem), o código usa `font-size-caption` e rola de lado dentro do próprio bloco, sem quebrar linha.
 
