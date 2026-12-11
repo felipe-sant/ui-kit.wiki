@@ -64,11 +64,17 @@ HTML escrito no meio do texto **não é mostrado**: as marcações somem e o tex
 
 O conteúdo de `script`, `style`, `iframe`, `object`, `embed`, `noscript`, `template`, `textarea` e parecidos some por inteiro (`Antes <script>alert(1)</script> depois` mostra "Antes depois"). Se a marcação não fecha, some tudo dali até o fim (`antes <script>alert(1) depois` mostra só "antes").
 
+No texto alternativo de uma imagem (`![texto](./x.png)`), a marcação também some, junto com o conteúdo de `script`, `style` e parecidos, e os espaços são normalizados. Um `>` entre aspas dentro da abertura da marcação (`<script data-x=">">`) não a encerra.
+
+Limitações conhecidas do HTML no texto: dentro de `style` e `iframe`, o que vem depois de uma linha em branco pode aparecer como parágrafo; `<b>` ou `<div>` em bloco próprio podem esconder o texto de dentro; e `</script foo>` pode esconder o texto seguinte. Nada disso deixa sair código executável. Use Markdown (negrito, listas) em vez de HTML.
+
 ## Tabelas
 
 Tabelas no formato do GitHub, com cabeçalho e alinhamento de colunas (`:---`, `:---:`, `---:`). Cada tabela fica dentro de um contêiner que rola de lado quando é mais larga que o documento, então a página nunca ganha rolagem lateral, no celular também. O cabeçalho usa o fundo `bg-raised` e peso 600; as linhas e células usam a borda `border-subtle`.
 
 ## Títulos com âncora
+
+Título que já contém um link não é envolvido pela âncora, para não ter link dentro de link: ele mantém o `id`, então endereços como `#veja-docs` continuam funcionando, e o link do texto fica como está.
 
 Cada título ganha uma âncora criada a partir do texto, como no GitHub: "Como instalar" vira `#como-instalar`, e os acentos são mantidos. Títulos com o mesmo texto ganham âncoras diferentes (`#uso` e `#uso-1`). O próprio título é o link, sem ícone, na cor `text-strong`. O sublinhado aparece só no hover e no foco do teclado.
 
