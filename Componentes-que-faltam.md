@@ -1,6 +1,6 @@
 # Componentes que faltam
 
-O design system tem **27 componentes**. O `src/components/` do portfólio tem cerca de **90 arquivos**. Esta página separa o que deveria virar parte do kit do que pertence ao site.
+O design system tem **28 componentes**. O `src/components/` do portfólio tem cerca de **90 arquivos**. Esta página separa o que deveria virar parte do kit do que pertence ao site.
 
 ## Critério
 
@@ -36,7 +36,7 @@ Nenhum. `SearchInput`, `FilterGroup` e `RadioChipGroup` já estão no kit (issue
 | --- | --- |
 | `LoadError` | Mensagem de falha com "tentar de novo". Já no kit (issue #15) |
 | `StatusCard` | Cartão de estado. Já no kit (issue #16), com o nome `StateCard` |
-| `SkeletonSwap`, `AsyncSection` | Alternam skeleton, erro e dados. `SkeletonSwap` já no kit (issue #16) |
+| `SkeletonSwap`, `AsyncSection` | Alternam skeleton, erro e dados. `SkeletonSwap` e `AsyncSection` já no kit (issue #16) |
 | `ChipsSkeleton` | Esqueleto de lista de chips. Já no kit (issue #15) |
 
 ### Utilitários

@@ -41,6 +41,7 @@
 - [Section](Componente-Section)
 - [SkeletonSwap](Componente-SkeletonSwap)
 - [StateCard](Componente-StateCard)
+- [AsyncSection](Componente-AsyncSection)
 - [Módulo de Markdown](Modulo-Markdown)
 
 **Estudo**

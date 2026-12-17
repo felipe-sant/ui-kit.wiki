@@ -1,6 +1,6 @@
 # Componentes
 
-Versão 1.0.0 do design system: **27 componentes**, estilizados por um CSS único sobre os tokens. Todas as classes têm o prefixo `uk-`.
+Versão 1.0.0 do design system: **28 componentes**, estilizados por um CSS único sobre os tokens. Todas as classes têm o prefixo `uk-`.
 
 | Componente | Para que serve | Página |
 | --- | --- | --- |
@@ -31,6 +31,7 @@ Versão 1.0.0 do design system: **27 componentes**, estilizados por um CSS únic
 | `Section` | Bloco de página com título e dica | [Section](Componente-Section) |
 | `SkeletonSwap` | Troca entre esqueleto, erro e dados | [SkeletonSwap](Componente-SkeletonSwap) |
 | `StateCard` | Cartão dos estados vazio, erro e informação | [StateCard](Componente-StateCard) |
+| `AsyncSection` | Seção com título que troca entre esqueleto, aviso de falha e dados | [AsyncSection](Componente-AsyncSection) |
 
 O portfólio tem cerca de 90 componentes. A lista do que ainda não está aqui, e o que é reutilizável de verdade, está em [Componentes que faltam](Componentes-que-faltam).
 
