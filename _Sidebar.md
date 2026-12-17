@@ -48,6 +48,7 @@
 - [Material 3 e Apple HIG](Aprendendo-com-Material-3-e-Apple-HIG)
 
 **Projeto**
+- [Instalação](Instalacao)
 - [Desenvolvimento](Desenvolvimento)
 - [Componentes que faltam](Componentes-que-faltam)
 - [Pontos a revisar](Pontos-a-revisar)
