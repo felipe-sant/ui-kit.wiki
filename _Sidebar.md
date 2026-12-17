@@ -35,6 +35,10 @@
 - [ChipsSkeleton](Componente-ChipsSkeleton)
 - [LoadError](Componente-LoadError)
 - [SearchInput](Componente-SearchInput)
+- [Reveal](Componente-Reveal)
+- [Section](Componente-Section)
+- [SkeletonSwap](Componente-SkeletonSwap)
+- [StateCard](Componente-StateCard)
 - [Módulo de Markdown](Modulo-Markdown)
 
 **Estudo**
