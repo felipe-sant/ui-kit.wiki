@@ -1,6 +1,6 @@
 # Componentes que faltam
 
-O design system tem **25 componentes**. O `src/components/` do portfólio tem cerca de **90 arquivos**. Esta página separa o que deveria virar parte do kit do que pertence ao site.
+O design system tem **27 componentes**. O `src/components/` do portfólio tem cerca de **90 arquivos**. Esta página separa o que deveria virar parte do kit do que pertence ao site.
 
 ## Critério
 
@@ -45,15 +45,6 @@ Nenhum. `SearchInput`, `FilterGroup` e `RadioChipGroup` já estão no kit (issue
 | --- | --- |
 | `Reveal` | Entrada ao rolar. Já no kit (issue #16) |
 | `Section` | Seção com título e contêiner. Já no kit (issue #16) |
-
-### Tema e movimento
-
-| Componente | O que é |
-| --- | --- |
-| `ThemeToggle` | Alternar tema |
-| `MotionToggle` | Alternar movimento reduzido |
-
-Dependem de como o kit decide controlar o tema. Ver o [Roadmap](Roadmap-do-pacote-npm).
 
 ### Estrutura de página
 

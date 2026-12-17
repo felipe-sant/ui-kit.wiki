@@ -1,6 +1,6 @@
 # Componentes
 
-Versão 1.0.0 do design system: **25 componentes**, estilizados por um CSS único sobre os tokens. Todas as classes têm o prefixo `uk-`.
+Versão 1.0.0 do design system: **27 componentes**, estilizados por um CSS único sobre os tokens. Todas as classes têm o prefixo `uk-`.
 
 | Componente | Para que serve | Página |
 | --- | --- | --- |
@@ -25,6 +25,8 @@ Versão 1.0.0 do design system: **25 componentes**, estilizados por um CSS únic
 | `ChipsSkeleton` | Fileira de chips de carregamento | [ChipsSkeleton](Componente-ChipsSkeleton) |
 | `LoadError` | Aviso de falha com "tentar de novo" | [LoadError](Componente-LoadError) |
 | `SearchInput` | Campo de busca com botão de limpar | [SearchInput](Componente-SearchInput) |
+| `ThemeToggle` | Escolha do tema: claro, escuro ou sistema | [ThemeToggle](Componente-ThemeToggle) |
+| `MotionToggle` | Botão que liga e desliga o movimento reduzido | [MotionToggle](Componente-MotionToggle) |
 | `Reveal` | Entrada do conteúdo ao rolar, na primeira vez | [Reveal](Componente-Reveal) |
 | `Section` | Bloco de página com título e dica | [Section](Componente-Section) |
 | `SkeletonSwap` | Troca entre esqueleto, erro e dados | [SkeletonSwap](Componente-SkeletonSwap) |

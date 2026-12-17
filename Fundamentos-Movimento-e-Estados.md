@@ -40,7 +40,7 @@ O movimento reduzido tem duas vias, no mesmo modelo do tema:
 - Sem o atributo `data-motion`, vale a preferência do sistema (`prefers-reduced-motion`).
 - Com o atributo em outro valor (por exemplo `"full"`), a escolha da página manda: as animações continuam mesmo que o sistema peça menos movimento.
 
-O atributo é contrato do kit. Quando o movimento é reduzido, o giro do `Spinner` e o brilho do `Skeleton` param, e `Button` e `IconButton` perdem as transições e o encolher ao clicar.
+O [MotionToggle](Componente-MotionToggle) é o controle que escreve esse atributo. O atributo é contrato do kit. Quando o movimento é reduzido, o giro do `Spinner` e o brilho do `Skeleton` param, e `Button` e `IconButton` perdem as transições e o encolher ao clicar.
 
 #### Valores reduzidos nos tokens
 

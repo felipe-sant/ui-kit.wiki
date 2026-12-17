@@ -62,7 +62,7 @@ pre {
 
 O `base.css` é opcional: tokens, fontes e componentes não dependem dele. Ele usa só tokens e não inclui estilo de link, de parágrafo, rolagem nem o corte global de animações, porque os tokens de duração a zero já cobrem os componentes do kit.
 
-Quem controla a troca (um `ThemeToggle` no kit, ou o consumidor) ainda é uma decisão aberta, descrita no [Roadmap](Roadmap-do-pacote-npm). Ver também [Desenvolvimento](Desenvolvimento).
+Quem controla a troca é o [ThemeToggle](Componente-ThemeToggle), que aplica o atributo `data-theme` na raiz; guardar a escolha, e aplicá-la antes de pintar, fica com quem usa o kit (a página do componente traz um exemplo). Ver também [Desenvolvimento](Desenvolvimento).
 
 ## Ícones
 

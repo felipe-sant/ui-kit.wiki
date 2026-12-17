@@ -35,6 +35,8 @@
 - [ChipsSkeleton](Componente-ChipsSkeleton)
 - [LoadError](Componente-LoadError)
 - [SearchInput](Componente-SearchInput)
+- [ThemeToggle](Componente-ThemeToggle)
+- [MotionToggle](Componente-MotionToggle)
 - [Reveal](Componente-Reveal)
 - [Section](Componente-Section)
 - [SkeletonSwap](Componente-SkeletonSwap)

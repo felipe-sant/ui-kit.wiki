@@ -52,7 +52,7 @@ As marcadas como resolvidas foram fechadas pela issue #4 ou pela #8. As demais a
 
 ### Tema
 
-- **Quem controla a troca.** O kit oferece um `ThemeToggle` ou só os tokens? Hoje só o catálogo tem um seletor, que é dele.
+- **Quem controla a troca (resolvido, #47).** O kit oferece o [ThemeToggle](Componente-ThemeToggle) e o [MotionToggle](Componente-MotionToggle). O kit aplica `data-theme` e `data-motion` na raiz; guardar a escolha é de quem usa o kit.
 
 ### Componentes
 
