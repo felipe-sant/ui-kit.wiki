@@ -1,6 +1,6 @@
 # Componentes
 
-Versão 1.0.0 do design system: **16 componentes**, estilizados por um CSS único sobre os tokens. Todas as classes têm o prefixo `uk-`.
+Versão 1.0.0 do design system: **21 componentes**, estilizados por um CSS único sobre os tokens. Todas as classes têm o prefixo `uk-`.
 
 | Componente | Para que serve | Página |
 | --- | --- | --- |
@@ -20,6 +20,11 @@ Versão 1.0.0 do design system: **16 componentes**, estilizados por um CSS únic
 | `ButtonLink` | Link com a aparência de um botão | [ButtonLink](Componente-ButtonLink) |
 | `CopyButton` | Botão que copia um texto e mostra o resultado | [CopyButton](Componente-CopyButton) |
 | `FallbackImage` | Imagem com bloco de reserva se não carregar | [FallbackImage](Componente-FallbackImage) |
+| `FilterGroup` | Grupo de botões de filtro, vários ativos ao mesmo tempo | [FilterGroup](Componente-FilterGroup) |
+| `RadioChipGroup` | Opções de escolha única em forma de chip | [RadioChipGroup](Componente-RadioChipGroup) |
+| `ChipsSkeleton` | Fileira de chips de carregamento | [ChipsSkeleton](Componente-ChipsSkeleton) |
+| `LoadError` | Aviso de falha com "tentar de novo" | [LoadError](Componente-LoadError) |
+| `SearchInput` | Campo de busca com botão de limpar | [SearchInput](Componente-SearchInput) |
 
 O portfólio tem cerca de 90 componentes. A lista do que ainda não está aqui, e o que é reutilizável de verdade, está em [Componentes que faltam](Componentes-que-faltam).
 

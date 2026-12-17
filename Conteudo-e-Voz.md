@@ -35,7 +35,7 @@ Um design system diz como as coisas **parecem** e também como **falam**. Estas 
 
 ## Estados vazios e erros
 
-Dizem **o que aconteceu** e **oferecem a saída**. Exemplo: o `LoadError` do portfólio recebe uma descrição e um botão de tentar de novo.
+Dizem **o que aconteceu** e **oferecem a saída**. Exemplo: o [LoadError](Componente-LoadError) recebe uma descrição e um botão de tentar de novo.
 
 ## Como isso vira regra de componente
 

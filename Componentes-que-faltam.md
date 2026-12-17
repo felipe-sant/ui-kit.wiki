@@ -1,6 +1,6 @@
 # Componentes que faltam
 
-O design system tem **16 componentes**. O `src/components/` do portfólio tem cerca de **90 arquivos**. Esta página separa o que deveria virar parte do kit do que pertence ao site.
+O design system tem **21 componentes**. O `src/components/` do portfólio tem cerca de **90 arquivos**. Esta página separa o que deveria virar parte do kit do que pertence ao site.
 
 ## Critério
 
@@ -20,11 +20,7 @@ Nenhum. `ButtonLink` (que também cobre o link externo, com a propriedade `exter
 
 ### Formulário
 
-| Componente | O que é |
-| --- | --- |
-| `SearchInput` | Campo de busca com botão de limpar |
-| `FilterGroup` | Grupo de botões de filtro (`aria-pressed`) |
-| `RadioChipGroup` | Opções exclusivas em forma de chip |
+Nenhum. `SearchInput`, `FilterGroup` e `RadioChipGroup` já estão no kit (issue #15).
 
 ### Camadas
 
@@ -38,10 +34,10 @@ Nenhum. `ButtonLink` (que também cobre o link externo, com a propriedade `exter
 
 | Componente | O que é |
 | --- | --- |
-| `LoadError` | Mensagem de falha com "tentar de novo" |
+| `LoadError` | Mensagem de falha com "tentar de novo". Já no kit (issue #15) |
 | `StatusCard` | Cartão de estado |
 | `SkeletonSwap`, `AsyncSection` | Alternam skeleton, erro e dados |
-| `ChipsSkeleton` | Esqueleto de lista de chips |
+| `ChipsSkeleton` | Esqueleto de lista de chips. Já no kit (issue #15) |
 
 ### Utilitários
 

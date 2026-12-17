@@ -24,7 +24,7 @@ Etiqueta de tecnologia ou categoria.
 
 ## Quando não usar
 
-**O `Chip` não é clicável.** Para filtro use um controle próprio. O portfólio tem `FilterGroup` e `RadioChipGroup` para isso, e eles ainda não estão no kit.
+**O `Chip` não é clicável.** Para filtro use o [FilterGroup](Componente-FilterGroup) (vários ativos) ou o [RadioChipGroup](Componente-RadioChipGroup) (uma opção por vez).
 
 ## Acessibilidade
 

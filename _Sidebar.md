@@ -30,6 +30,11 @@
 - [ButtonLink](Componente-ButtonLink)
 - [CopyButton](Componente-CopyButton)
 - [FallbackImage](Componente-FallbackImage)
+- [FilterGroup](Componente-FilterGroup)
+- [RadioChipGroup](Componente-RadioChipGroup)
+- [ChipsSkeleton](Componente-ChipsSkeleton)
+- [LoadError](Componente-LoadError)
+- [SearchInput](Componente-SearchInput)
 - [Módulo de Markdown](Modulo-Markdown)
 
 **Estudo**
