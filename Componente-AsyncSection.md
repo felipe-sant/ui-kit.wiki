@@ -49,7 +49,7 @@ Nenhum texto vem do kit.
 - **Carregando:** só o esqueleto, mesmo que haja dados anteriores. **Dados:** só os dados.
 - **Erro sem dados:** só o aviso de falha, entre o título e o lugar do conteúdo.
 - **Erro com dados anteriores:** o aviso aparece acima dos dados, que continuam visíveis e utilizáveis. Quem usa continua passando os dados anteriores em `children` quando a nova tentativa falha. Os dados não são remontados na troca de dados para erro, então o foco que estava neles não se perde.
-- **Foco depois de tentar de novo:** ao acionar o botão (clique, Enter ou Espaço), o kit chama `onRetry`. Quando o estado volta a `loading`, o foco vai ao título da seção; se a nova tentativa falha, vai ao aviso. O foco nunca fica perdido no corpo da página.
+- **Foco depois de tentar de novo:** ao acionar o botão (clique, Enter ou Espaço), o kit chama `onRetry`. Quando o estado volta a `loading`, o foco vai ao título da seção; se a nova tentativa falha, vai ao aviso. Se o estado vai direto de erro para dados, sem passar por carregando (por exemplo, com cache), o foco também vai ao título. Uma falha que ninguém pediu, depois de uma tentativa que deu certo, não move o foco. O foco nunca fica perdido no corpo da página.
 - **Primeira falha:** o aviso é anunciado como alerta e não tira o foco de onde está.
 - Importar o kit não acessa a janela, e o componente sai do servidor nos três estados.
 
