@@ -8,7 +8,7 @@ Quando uma carga falhou e a pessoa pode pedir nova tentativa.
 
 ## Quando não usar
 
-Para estados vazios ou informativos e para erro de um campo de formulário (use o `TextField`).
+Para estados vazios ou informativos (use o `StateCard`) e para erro de um campo de formulário (use o `TextField`).
 
 ## Propriedades
 
