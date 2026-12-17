@@ -4,7 +4,7 @@ Etiqueta de tecnologia ou categoria.
 
 ## Aparência
 
-- Fonte mono por padrão, 11px. Com `font="body"`, usa a fonte do corpo.
+- Fonte mono por padrão, 12px. Com `font="body"`, usa a fonte do corpo.
 - Borda de 1px em `border-subtle`, raio `radius`.
 - Texto em `text-body`, fundo transparente.
 

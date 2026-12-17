@@ -47,7 +47,7 @@ As marcadas como resolvidas foram fechadas pela issue #4 ou pela #8. As demais a
 - **Movimento nos tokens.** Entra no arquivo de tokens? Hoje as durações vivem só no CSS dos componentes. Ver [Pontos a revisar](Pontos-a-revisar).
 - **Camadas.** Só valores brutos e papéis, ou também tokens por componente?
 - **Contraste aumentado.** Haverá terceira variante de tema?
-- **Títulos fluidos.** O design system diz que `display`, `h1` e `h2` são fluidos por `clamp()`, mas o arquivo só traz o tamanho máximo. Qual é a fórmula?
+- **Títulos fluidos (resolvido, #59).** O arquivo de tokens traz `display`, `h1` e `h2` em `clamp()`, com os valores do portfólio: `clamp(2.5rem, 6vw, 3.5rem)`, `clamp(1.875rem, 4vw, 2.5rem)` e `clamp(1.5rem, 3vw, 1.75rem)`. Ver [Tipografia](Fundamentos-Tipografia).
 - **Esquema de cores do navegador.** Declarar `color-scheme` no tema escuro para as barras de rolagem e controles nativos.
 
 ### Tema

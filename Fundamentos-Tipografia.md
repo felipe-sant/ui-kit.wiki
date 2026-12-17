@@ -22,9 +22,17 @@ Licenças: as três famílias são OFL (Open Font License), cujos textos acompan
 
 ## Escala
 
-No arquivo de tokens do repositório os tamanhos estão em `rem` (por exemplo, `display` vale `3.5rem`). A tabela abaixo mostra o equivalente em pixels, com base de 16px.
+No arquivo de tokens do repositório os tamanhos estão em `rem`. Os três maiores usam `clamp()`: `display` vale `clamp(2.5rem, 6vw, 3.5rem)`, `h1` vale `clamp(1.875rem, 4vw, 2.5rem)` e `h2` vale `clamp(1.5rem, 3vw, 1.75rem)`. A tabela abaixo mostra o equivalente em pixels, com base de 16px.
 
-Base de 16px, razão em torno de 1,25. Os três maiores são fluidos por `clamp()`.
+Base de 16px, razão em torno de 1,25. Os três maiores são fluidos por `clamp()`, só pela largura da tela: ficam no mínimo até certa largura, crescem em linha reta e param no máximo.
+
+| Estilo | Chega ao mínimo até | Chega ao máximo a partir de |
+| --- | --- | --- |
+| `display` | 667px (40px) | 933px (56px) |
+| `h1` | 750px (30px) | 1000px (40px) |
+| `h2` | 800px (24px) | 933px (28px) |
+
+O mínimo e o máximo são em `rem`, então acompanham o tamanho de fonte escolhido no navegador.
 
 | Estilo | Família | Tamanho | Linha | Peso | Espaçamento de letras | Uso |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -38,7 +46,24 @@ Base de 16px, razão em torno de 1,25. Os três maiores são fluidos por `clamp(
 | `body-sm` | body | 14px | 1,5 | 400 | n/a | Texto secundário e botões |
 | `caption` | body | 13px | 1,5 | 400 | n/a | Legenda |
 | `label` | mono | 12px | 1,5 | 500 | 0,08em | Rótulo de seção e de campo, em caixa alta |
-| `chip` | mono | 11px | 1,5 | 500 | 0,08em | Chip de tecnologia |
+| `chip` | mono | 12px | 1,5 | 500 | 0,08em | Chip de tecnologia |
+
+## Escala de texto
+
+Além dos papéis de texto, o kit tem tokens soltos, para quem precisa de um peso, de um espaçamento ou de uma altura de linha sem escolher um papel:
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `font-weight-regular` | 400 | Peso de texto corrido |
+| `font-weight-medium` | 500 | Peso de rótulos e controles |
+| `font-weight-semibold` | 600 | Peso de botões e destaques |
+| `font-weight-bold` | 700 | Peso de títulos |
+| `letter-spacing-wide` | 0,1em | Espaçamento largo de rótulos em caixa alta |
+| `line-height-tight` | 1,5 | Altura de linha de textos compactos |
+
+Os papéis de texto mantêm os próprios pesos, espaçamentos e alturas de linha (por exemplo, o `label` continua com 0,08em). O peso 600 que o botão, o link de pular e a tabela do Markdown escrevem direto não mudou.
+
+Dois valores do portfólio não entraram como token: o peso 800 solto (os títulos de destaque usam o peso do `display`) e o fundo do rodapé (só o rodapé do portfólio o usa, por isso fica lá). O que entrou tem mais de um uso no portfólio: o peso 600, o espaçamento largo e a altura de linha de 1,5.
 
 ## Regras de uso
 
