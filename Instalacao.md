@@ -12,6 +12,7 @@ npm install @felipe-sant/ui-kit@next
 - Node `^22.22.2 || >=24.15.0`.
 - Projeto com módulos modernos (`import`). Não há suporte a `require`.
 - Um empacotador que entenda CSS importado de pacotes, como o Vite.
+- Os tipos do pacote só são encontrados com `moduleResolution` em `bundler` ou `nodenext`.
 - Com o TypeScript 7, `import "x.css"` só por efeito, com `tsc` em `nodenext` e sem os tipos do Vite, dá o erro TS2882. Projetos com Vite não são afetados. A saída é declarar o módulo de CSS num arquivo de declaração: `declare module "*.css"`.
 
 ## Ordem de importação dos estilos
@@ -31,8 +32,29 @@ Os tokens vêm primeiro porque todos os outros usam as variáveis deles. As font
 ## Componentes
 
 ```tsx
-import { Button, TextField } from "@felipe-sant/ui-kit"
+import { useState } from "react"
+import { Button, ThemeToggle, type ThemeValue } from "@felipe-sant/ui-kit"
+
+export function Header() {
+    const [theme, setTheme] = useState<ThemeValue>("system")
+
+    return (
+        <header>
+            <Button>Salvar</Button>
+            <ThemeToggle
+                value={theme}
+                onChange={setTheme}
+                label="Tema"
+                lightLabel="Claro"
+                darkLabel="Escuro"
+                systemLabel="Sistema"
+            />
+        </header>
+    )
+}
 ```
+
+Quase todos os componentes têm rótulos obrigatórios, como `label` e `closeLabel`, para ficarem acessíveis. As propriedades de cada um estão na página do componente (veja o menu lateral) e nos tipos que vêm no pacote. O script de tema sem piscar tem um exemplo na página do [ThemeToggle](Componente-ThemeToggle). Para o movimento, `data-motion="reduced"` reduz e `data-motion="full"` mantém o movimento normal mesmo quando o sistema pede menos.
 
 O `ThemeToggle` e o `MotionToggle` não guardam a escolha: o valor vem de quem usa o kit, por propriedade. Para o tema valer sem piscar na página inicial, é preciso um script próprio que aplique `data-theme` antes da primeira pintura.
 
@@ -40,7 +62,7 @@ Os tipos vêm junto com o pacote, e os componentes podem ser renderizados no ser
 
 ## Markdown opcional
 
-Quem usa o módulo de Markdown instala por conta própria os cinco pacotes dele. Sem eles, o resto do kit funciona normalmente. Veja a página do [módulo de Markdown](Modulo-Markdown).
+Quem usa o módulo de Markdown instala por conta própria os cinco pacotes dele. Sem eles, o resto do kit funciona normalmente. Mas importar o módulo sem instalá-los quebra em silêncio no Vite: a geração termina bem e a página abre em branco, com o erro só no console (`Could not resolve "react-markdown"`). Veja a página do [módulo de Markdown](Modulo-Markdown).
 
 ```bash
 npm install react-markdown remark-gfm rehype-slug rehype-autolink-headings rehype-highlight
