@@ -140,6 +140,17 @@ Os componentes são testados com o **axe em jsdom**, e não em um navegador de v
 
 Teste que nunca falhou pode não estar testando nada. A técnica usada aqui é a **mutação**: quebrar o código de propósito, um ponto por vez, e conferir se algum teste falha. Nos testes do catálogo as quebras feitas foram todas pegas.
 
+## Renderização no servidor
+
+O kit funciona em páginas montadas no servidor e geradas antes da publicação (como as do portfólio): nenhum arquivo do kit usa a janela nem o documento do navegador ao ser carregado, e nenhum componente os usa ao ser desenhado. Dois testes automáticos garantem isso, no executor nativo do Node, que roda sem navegador:
+
+- **Carregamento.** O teste procura sozinho todos os arquivos do código do kit, inclusive os de pastas novas e as duas entradas (a principal e a do Markdown), e carrega cada um num processo sem janela. Ficam de fora o que não vai para o pacote (testes, ferramentas de teste, catálogo e build). Se um arquivo usar a janela ou o documento, o teste falha dizendo qual arquivo.
+- **Desenho.** O teste descobre os componentes pelo que cada entrada oferece e desenha cada um como texto no servidor. Ele só confere que o componente desenha sem erro e sem sair vazio. O texto exato continua nos testes de cada componente.
+
+**Componente novo precisa de amostra.** Cada componente oferecido pelo kit tem uma amostra com as propriedades mínimas para ser desenhado. Componente novo sem amostra faz o teste falhar, dizendo o nome, e o conferidor de tipos também acusa a falta. O mesmo vale para amostra de um componente que o kit não oferece mais.
+
+**Exceção: `Modal` e `Lightbox`.** Os dois só aparecem depois que a página carrega no navegador, então saem vazios no servidor, mesmo marcados como abertos. O teste confere que eles saem vazios. Qualquer outro componente que saia vazio faz o teste falhar.
+
 ## Verificação automática (CI)
 
 A cada pull request, e a cada envio na `main`, o GitHub roda sozinho as mesmas conferências que se faziam à mão. Roda sempre, qualquer que seja o arquivo alterado, sem segredos e só com permissão de leitura.
