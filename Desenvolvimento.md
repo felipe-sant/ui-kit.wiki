@@ -140,6 +140,37 @@ Os componentes são testados com o **axe em jsdom**, e não em um navegador de v
 
 Teste que nunca falhou pode não estar testando nada. A técnica usada aqui é a **mutação**: quebrar o código de propósito, um ponto por vez, e conferir se algum teste falha. Nos testes do catálogo as quebras feitas foram todas pegas.
 
+## Verificação automática (CI)
+
+A cada pull request, e a cada envio na `main`, o GitHub roda sozinho as mesmas conferências que se faziam à mão. Roda sempre, qualquer que seja o arquivo alterado, sem segredos e só com permissão de leitura.
+
+O que roda, nesta ordem, no Node 22 (sempre a versão mais nova da linha 22):
+
+1. Instalação das dependências pelo arquivo de travamento, sem atualizar nada (`npm ci`). Se o arquivo não bater com a lista de dependências, a verificação falha aqui.
+2. Checagem de tipos.
+3. Geração do pacote.
+4. Testes de lógica.
+5. Testes de componentes.
+6. Geração do catálogo.
+
+Para repetir tudo na própria máquina: `npm ci && npm run typecheck && npm run build && npm test && npm run catalog`.
+
+Para ver uma falha: abra a aba de verificações do pull request, entre na verificação `verificacao` e olhe o passo marcado em vermelho. Um envio novo no mesmo pull request cancela a verificação anterior, que já está desatualizada. Na `main` nenhuma é cancelada. Se passar de 15 minutos, ela é interrompida como reprovada.
+
+Lint e formatador ficam de fora: o projeto ainda não tem nenhum, e a escolha é do dono. A verificação também não roda em outras versões do Node, não publica o pacote e não mede cobertura.
+
+### Bloquear a mesclagem quando a verificação falha
+
+Sozinha, a verificação só mostra o resultado no pull request. O bloqueio só vale depois de um passo do dono do repositório:
+
+1. Em Settings, abra Rules e depois Rulesets.
+2. Abra o ruleset "protect default" e confirme que ele aponta para a branch `main`.
+3. Marque "Require status checks to pass".
+4. Adicione a verificação `verificacao`. Ela só aparece na lista depois de ter rodado ao menos uma vez.
+5. Salve.
+
+Renomear a verificação no fluxo desliga a exigência até ela ser marcada de novo.
+
 ## Dependências
 
 O que vai para quem instala o pacote é só a exigência de React 19 (`peerDependencies`). Todo o resto é de desenvolvimento.
