@@ -12,10 +12,11 @@ npm install @felipe-sant/ui-kit@next
 - Node `^22.22.2 || >=24.15.0`.
 - Projeto com módulos modernos (`import`). Não há suporte a `require`.
 - Um empacotador que entenda CSS importado de pacotes, como o Vite.
+- Com o TypeScript 7, `import "x.css"` só por efeito, com `tsc` em `nodenext` e sem os tipos do Vite, dá o erro TS2882. Projetos com Vite não são afetados. A saída é declarar o módulo de CSS num arquivo de declaração: `declare module "*.css"`.
 
 ## Ordem de importação dos estilos
 
-São cinco arquivos, importados uma vez na raiz da aplicação, nesta ordem:
+Os estilos essenciais são `tokens.css`, `fonts.css` e `components.css`. Além deles, `base.css` é opcional e aplica estilos globais, e `markdown.css` só é preciso com o módulo de Markdown. Importe uma vez na raiz da aplicação, nesta ordem (tire o `base.css` e o `markdown.css` se não usar):
 
 ```ts
 import "@felipe-sant/ui-kit/tokens.css"
@@ -25,13 +26,15 @@ import "@felipe-sant/ui-kit/components.css"
 import "@felipe-sant/ui-kit/markdown.css"
 ```
 
-Os tokens vêm primeiro porque todos os outros usam as variáveis deles. O `markdown.css` só é preciso para o módulo opcional de Markdown. As fontes vão dentro do pacote e nada é buscado na internet.
+Os tokens vêm primeiro porque todos os outros usam as variáveis deles. As fontes vão dentro do pacote e nada é buscado na internet.
 
 ## Componentes
 
 ```tsx
 import { Button, TextField } from "@felipe-sant/ui-kit"
 ```
+
+O `ThemeToggle` e o `MotionToggle` não guardam a escolha: o valor vem de quem usa o kit, por propriedade. Para o tema valer sem piscar na página inicial, é preciso um script próprio que aplique `data-theme` antes da primeira pintura.
 
 Os tipos vêm junto com o pacote, e os componentes podem ser renderizados no servidor.
 
