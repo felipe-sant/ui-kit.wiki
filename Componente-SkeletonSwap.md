@@ -8,7 +8,7 @@ Trocar o [Skeleton](Componente-Skeleton) pelo resultado de uma carga, sem sobrep
 
 ## Quando não usar
 
-Quando precisa de título de seção e aviso de falha com "tentar de novo": para isso o kit tem o `AsyncSection`.
+Quando precisa de título e dica em volta da troca: ponha o componente dentro de uma [Section](Componente-Section).
 
 ## Propriedades
 
