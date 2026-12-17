@@ -213,4 +213,4 @@ Antes de adicionar qualquer dependência, o projeto exige conferir se está mant
 
 `dist/index.js`, os tipos (`dist/index.d.ts` e os dos componentes), `dist/components.css`, `dist/tokens.css`, `dist/fonts.css`, `dist/base.css`, a pasta `fonts/` (fontes e licenças) e a licença do projeto. O catálogo (`dist/catalog/`) **não** vai no pacote. O `package.json` aponta `main`, `types` e `exports` para a biblioteca gerada, e expõe `tokens.css`, `fonts.css`, `base.css` e `components.css` como caminhos públicos.
 
-O pacote está marcado como privado, então o npm recusa a publicação. Um teste roda o build e confere a lista exata do que seria publicado; se um arquivo entrar ou sair, ele falha até a lista ser atualizada de propósito.
+O pacote não está mais marcado como privado: o manifesto fixa a etiqueta `next` e o acesso público, e a publicação de verdade é feita só pelo dono. Além dos arquivos acima, vão o guia de uso (`README.md`) e o histórico de mudanças (`CHANGELOG.md`). Um teste roda o build e confere a lista exata do que seria publicado; se um arquivo entrar ou sair, ele falha até a lista ser atualizada de propósito.

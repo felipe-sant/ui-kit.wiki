@@ -10,7 +10,7 @@ Objetivo: publicar `@felipe-sant/ui-kit` no npm, com tokens e componentes reutil
 | Catálogo visual dos tokens | Pronto, mesclado no [PR #6](https://github.com/felipe-sant/ui-kit/pull/6) |
 | Componentes (os 8 do design system) | Pronto, mesclado no [PR #12](https://github.com/felipe-sant/ui-kit/pull/12) ([issue #9](https://github.com/felipe-sant/ui-kit/issues/9)): `Badge` (no lugar do `AvailabilityBadge`), `Button`, `Chip`, `Icon`, `IconButton`, `Skeleton`, `Spinner` e `TextField`, com 23 ícones, estilos em `components.css` e testes. Dois ajustes de tokens e quatro tokens novos entram junto |
 | Base para componentes React | Pronto, mesclado no [PR #11](https://github.com/felipe-sant/ui-kit/pull/11) ([issue #8](https://github.com/felipe-sant/ui-kit/issues/8)): React 19 como dependência de pares, build, dois arquivos de estilo (depois ficaram quatro, na [issue #13](https://github.com/felipe-sant/ui-kit/issues/13)), prefixo `uk-` e testes de componente com acessibilidade |
-| Pacote publicável | Quase. Tem lista de arquivos, proteção contra publicação acidental ([issue #4](https://github.com/felipe-sant/ui-kit/issues/4)), build e os componentes (mesclados na #9); falta, entre outras coisas, remover o `private`. Ver as decisões ainda abertas em Entrega: escopo `@felipe-sant` no npm, processo de versão e confirmação da licença |
+| Pacote publicável | Quase. Tem lista de arquivos, build, os componentes, guia de uso e histórico de mudanças, e o manifesto da pré-versão `1.1.0-rc.1` (publicação só com a etiqueta `next`, [issue #20](https://github.com/felipe-sant/ui-kit/issues/20)); falta o dono publicar. Ver as decisões ainda abertas em Entrega: escopo `@felipe-sant` no npm, processo de versão e confirmação da licença |
 
 Ver [Desenvolvimento](Desenvolvimento) para como trabalhar no repositório.
 
@@ -66,7 +66,7 @@ As marcadas como resolvidas foram fechadas pela issue #4 ou pela #8. As demais a
 
 ### Entrega
 
-- **Lista de arquivos, proteção contra publicação e Node mínimo (resolvido, [issue #4](https://github.com/felipe-sant/ui-kit/issues/4)).** O pacote publica só os estilos dos tokens, as fontes com suas licenças e a licença do projeto. Está marcado como privado, com licença MIT e Node mínimo `^22.22.2 || >=24.15.0` (mínimo de desenvolvimento). Um teste confere a lista exata. Ao publicar de verdade, remover `private` e rever a lista.
+- **Lista de arquivos, proteção contra publicação e Node mínimo (resolvido, [issue #4](https://github.com/felipe-sant/ui-kit/issues/4)).** O pacote publica só os estilos dos tokens, as fontes com suas licenças e a licença do projeto. Não está mais marcado como privado: o manifesto fixa a etiqueta `next` e o acesso público, e a publicação de verdade é feita só pelo dono. Tem licença MIT e Node mínimo `^22.22.2 || >=24.15.0` (mínimo de desenvolvimento). Um teste confere a lista exata. A lista passou a incluir o guia de uso e o histórico de mudanças.
 - **Fontes no pacote (resolvido).** O pacote inclui os `woff2` e as licenças.
 - **Ferramenta de build, formato e tipos (resolvido, #8).** Vite em modo biblioteca, só ESM, e `.d.ts` gerados pelo `tsc`.
 - **Publicação.** O escopo `@felipe-sant` precisa existir no npm. Processo de versão (changesets, como o portfólio?).
@@ -87,7 +87,7 @@ Só como ponto de partida para conversar:
 4. ~~Preparar o pacote (issue #4): lista de arquivos, `private`, Node mínimo.~~ (pronto)
 5. **Preparar o kit para componentes React (issue #8):** React 19, build, estilos, prefixo `uk-` e testes. (mesclado)
 6. **Portar os 8 componentes (issue #9)**, com testes primeiro e acessibilidade verificada. (mesclado)
-7. **Publicar** uma versão `0.x`: remover `private` e rever a lista de arquivos.
+7. **Publicar** a pré-versão `1.1.0-rc.1` com a etiqueta `next` (issue #20): manifesto pronto; a publicação é do dono.
 8. **Migrar o portfólio** para o pacote e remover a cópia local.
 9. **Componentes novos**, só quando houver o primeiro uso real.
 
